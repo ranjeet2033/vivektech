@@ -263,8 +263,11 @@ if (!empty($faqs) && is_array($faqs)) {
 }
 ?>
   <!-- Schema.org Organization, WebSite, Breadcrumb, Service & FAQ Structured Data -->
-  <script type="application/ld+json">
-  <?php echo json_encode(["@context" => "https://schema.org", "@graph" => $schemaGraph], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE); ?>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHQKS4HL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
   </script>
 </head>
 <body class="bg-navy-950 text-slate-100 antialiased selection:bg-electric-500 selection:text-white flex flex-col min-h-screen">
