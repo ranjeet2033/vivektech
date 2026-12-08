@@ -55,6 +55,87 @@ if (!defined('COMPANY_NAME')) {
     define('INSTAGRAM_URL', 'https://www.instagram.com/vivektech.online/');
     define('TWITTER_URL', 'https://twitter.com/vivektechonline');
 
+    // Company Brochure Paths
+    define('BROCHURE_PDF_URL', 'brochure/VIVEK_TECH_Company_Brochure.pdf');
+    define('BROCHURE_VIEW_URL', 'brochure/index.html');
+
+    // Paid Ads & Conversion Tracking Configuration
+    // Paste your Meta Pixel ID or Google Ads ID (AW-XXXXXXXXXX) here when launching campaigns.
+    // GTM (GTM-PHQKS4HL) & UTM attribution work automatically across all pages.
+    define('META_PIXEL_ID', '');
+    define('GOOGLE_ADS_ID', '');
+    define('GOOGLE_ADS_WA_LABEL', '');
+
+    // Active Client Offer & Ad Landing Campaign Settings
+    define('OFFER_ENABLED', true);
+    define('OFFER_CODE', 'VIVEK25');
+    define('OFFER_BADGE', 'SPECIAL CLIENT OFFER');
+    define('OFFER_HEADLINE', 'Get Up to 25% OFF on Websites, Software & AI Automation');
+    define('OFFER_SUBTEXT', 'Book your project this month to unlock priority delivery, free SEO & WhatsApp lead setup, plus our full company brochure.');
+
+    $PROMO_OFFERS = [
+        [
+            'id' => 'website-growth',
+            'badge' => 'MOST POPULAR • 25% OFF',
+            'title' => 'High-Converting Business Website',
+            'offer_tag' => 'Up to 25% OFF + Free SEO & SSL Setup',
+            'desc' => 'Fast, mobile-first website designed to convert ad traffic directly into WhatsApp enquiries & calls.',
+            'highlights' => [
+                'Custom UI/UX + Mobile Responsive Design',
+                'Direct WhatsApp & Lead Form Integration',
+                'Google / Meta Pixel & Analytics Ready',
+                '100% Source Code & Ownership'
+            ],
+            'wa_message' => 'Hi Vivek Tech, I want to claim Offer Code VIVEK25 for a High-Converting Business Website (25% OFF + Free SEO Setup).',
+            'accent' => 'electric'
+        ],
+        [
+            'id' => 'ads-lead-funnel',
+            'badge' => 'AD CAMPAIGN SPECIAL',
+            'title' => 'Google & Meta Ads + WhatsApp Funnel',
+            'offer_tag' => 'Free Ad Account Audit + Landing Setup',
+            'desc' => 'Launch targeted Google, Facebook & Instagram ads engineered to bring daily qualified enquiries on WhatsApp.',
+            'highlights' => [
+                'Ad Creative Copy & Campaign Structure',
+                'High-Speed Ad Landing Page & Offer Popup',
+                'Meta Pixel + Google Conversion Tracking',
+                'Direct WhatsApp Enquiry Attribution'
+            ],
+            'wa_message' => 'Hi Vivek Tech, I want to claim Offer Code VIVEK25 for Google & Meta Ads + WhatsApp Lead Funnel Setup.',
+            'accent' => 'orange'
+        ],
+        [
+            'id' => 'software-saas',
+            'badge' => '20% OFF • ENTERPRISE',
+            'title' => 'Custom Software, CRM & Mobile Apps',
+            'offer_tag' => '20% OFF + Free 24-Hr Architecture Plan',
+            'desc' => 'Tailored CRM, ERP, billing portals, or Android/iOS mobile apps built directly by senior architects.',
+            'highlights' => [
+                'Dedicated Senior Full-Stack Architects',
+                'Role-Based Admin Dashboard & APIs',
+                'Bi-Weekly Sprint Demos & Git Access',
+                'Strict NDA & 100% IP Transfer'
+            ],
+            'wa_message' => 'Hi Vivek Tech, I want to claim Offer Code VIVEK25 for Custom Software / Mobile App Development.',
+            'accent' => 'emerald'
+        ],
+        [
+            'id' => 'ai-whatsapp-bot',
+            'badge' => 'FREE DEMO INCLUDED',
+            'title' => 'AI & WhatsApp Automation Bot',
+            'offer_tag' => 'Free Workflow Demo + 20% Setup Discount',
+            'desc' => 'Automate 24/7 customer replies, instant brochure sharing, and lead qualification on WhatsApp.',
+            'highlights' => [
+                '24/7 Instant WhatsApp Auto-Responder',
+                'AI Knowledge Base & FAQ Assistant',
+                'Automated Lead Capture to CRM/Sheet',
+                'Zero Manual Follow-Up Bottlenecks'
+            ],
+            'wa_message' => 'Hi Vivek Tech, I want to claim Offer Code VIVEK25 for AI & WhatsApp Automation Bot.',
+            'accent' => 'purple'
+        ]
+    ];
+
     // Leadership Specific Profile Links
     define('RANJEET_GITHUB', 'https://github.com/ranjeet2033');
     define('RANJEET_LINKEDIN', 'https://www.linkedin.com/in/ranjeet-m-079777262/?isSelfProfile=true');

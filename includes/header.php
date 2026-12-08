@@ -268,7 +268,29 @@ if (!empty($faqs) && is_array($faqs)) {
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
+    gtag('config', '<?php echo htmlspecialchars(GOOGLE_ADS_ID, ENT_QUOTES); ?>');
+<?php endif; ?>
+<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== '' && defined('GOOGLE_ADS_WA_LABEL') && GOOGLE_ADS_WA_LABEL !== ''): ?>
+    window.VT_GADS_WA_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . GOOGLE_ADS_WA_LABEL, ENT_QUOTES); ?>';
+<?php endif; ?>
   </script>
+<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo urlencode(GOOGLE_ADS_ID); ?>"></script>
+<?php endif; ?>
+<?php if (defined('META_PIXEL_ID') && META_PIXEL_ID !== ''): ?>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '<?php echo htmlspecialchars(META_PIXEL_ID, ENT_QUOTES); ?>');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+<?php endif; ?>
 </head>
 <body class="bg-navy-950 text-slate-100 antialiased selection:bg-electric-500 selection:text-white flex flex-col min-h-screen">
 
@@ -280,8 +302,46 @@ if (!empty($faqs) && is_array($faqs)) {
   <!-- ==========================================
        HEADER / GLASSMORPHISM NAVIGATION BAR
   =========================================== -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-2 sm:py-3 px-2.5 sm:px-5 lg:px-8">
-    <div class="max-w-7xl mx-auto relative">
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-1.5 sm:py-2.5 px-2.5 sm:px-5 lg:px-8">
+    <div class="max-w-7xl mx-auto relative space-y-1.5">
+<?php if (defined('OFFER_ENABLED') && OFFER_ENABLED): ?>
+      <!-- Top Client Offer & Brochure Announcement Ribbon -->
+      <div id="topOfferBanner" class="rounded-xl bg-gradient-to-r from-navy-900 via-electric-900/90 to-navy-900 border border-yukt-orange/35 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-white shadow-lg">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-yukt-orange text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
+            <?php echo htmlspecialchars(OFFER_CODE); ?> &bull; 25% OFF
+          </span>
+          <span class="truncate text-slate-100 font-medium">
+            <strong class="text-amber-300">Client Offer:</strong> Website, Software &amp; Ads Funnel + Free Consultation!
+          </span>
+        </div>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            class="open-offer-modal-btn px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[10px] sm:text-[11px] transition-colors whitespace-nowrap"
+          >
+            Claim Offer
+          </button>
+          <a
+            href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>"
+            download="VIVEK_TECH_Company_Brochure.pdf"
+            data-track-brochure="top_bar_pdf"
+            class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium text-[11px] border border-white/15 transition-colors whitespace-nowrap"
+          >
+            <i data-lucide="file-down" class="w-3 h-3 text-electric-400"></i>
+            <span>Brochure PDF</span>
+          </a>
+          <button
+            type="button"
+            id="dismissTopOfferBanner"
+            class="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            aria-label="Dismiss Offer Banner"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+<?php endif; ?>
       <nav class="navbar-container rounded-2xl px-2.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between shadow-2xl shadow-black/50 border border-white/15 flex-nowrap">
         
         <!-- Brand Logo Badge -->
@@ -383,12 +443,22 @@ if (!empty($faqs) && is_array($faqs)) {
             About
           </a>
 
-          <!-- Why Choose VIVEK TECH -->
+          <!-- Client Offers -->
           <a 
-            href="<?php echo ($activePage === 'home') ? '#why-vivektech' : 'index.php#why-vivektech'; ?>" 
+            href="<?php echo ($activePage === 'home') ? '#offers' : 'index.php#offers'; ?>" 
+            class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold text-amber-300 hover:text-white hover:bg-yukt-orange/20 transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-yukt-orange animate-ping"></span>
+            <span>Offers</span>
+          </a>
+
+          <!-- Company Brochure -->
+          <a 
+            href="<?php echo ($activePage === 'home') ? '#brochure' : htmlspecialchars(BROCHURE_VIEW_URL); ?>" 
+            <?php echo ($activePage === 'home') ? '' : 'target="_blank" rel="noopener noreferrer" data-track-brochure="header_nav"'; ?>
             class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition-all whitespace-nowrap flex-shrink-0"
           >
-            Why VIVEK TECH
+            Brochure
           </a>
 
           <!-- Contact Page -->
@@ -455,9 +525,8 @@ if (!empty($faqs) && is_array($faqs)) {
       <!-- Mobile Navigation Drawer with Responsive Max Height & Smooth Scrolling -->
       <div 
         id="mobileDrawer" 
-        class="hidden xl:hidden mt-2 dropdown-mega-panel rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/95 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border border-white/15 relative z-50"
+        class="hidden xl:hidden mt-2 dropdown-mega-panel rounded-2xl p-4 sm:p-5 shadow-2xl shadow-black/95 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain border border-white/15 relative z-50"
         style="-webkit-overflow-scrolling: touch;"
-      >
       >
         <div class="flex flex-col space-y-1.5">
           <!-- Home Link -->
@@ -571,6 +640,25 @@ if (!empty($faqs) && is_array($faqs)) {
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
           </a>
 
+          <!-- Special Offers -->
+          <a href="<?php echo ($activePage === 'home') ? '#offers' : 'index.php#offers'; ?>" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-yukt-orange/10 border border-yukt-orange/25 flex items-center justify-between transition-colors">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-yukt-orange"></i>
+              <span>Client Offers</span>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-yukt-orange text-white">25% OFF</span>
+            </span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+          </a>
+
+          <!-- Company Brochure (PDF) -->
+          <a href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>" download="VIVEK_TECH_Company_Brochure.pdf" data-track-brochure="mobile_nav_pdf" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center justify-between transition-colors">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="file-down" class="w-4 h-4 text-emerald-400"></i>
+              <span>Download Brochure (PDF)</span>
+            </span>
+            <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+          </a>
+
           <!-- Contact Us -->
           <a href="contact.php" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium <?php echo ($activePage === 'contact') ? 'text-white bg-white/10' : 'text-slate-200 hover:bg-white/5'; ?> flex items-center justify-between transition-colors">
             <span class="flex items-center gap-2.5">
@@ -612,4 +700,4 @@ if (!empty($faqs) && is_array($faqs)) {
   </header>
 
   <!-- Main Content Anchor -->
-  <main id="mainContent" class="flex-grow <?php echo ($activePage === 'home') ? '' : 'pt-24 lg:pt-28'; ?>">
+  <main id="mainContent" class="flex-grow <?php echo ($activePage === 'home') ? '' : 'pt-28 lg:pt-32'; ?>">

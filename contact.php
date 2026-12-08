@@ -337,22 +337,32 @@ require_once __DIR__ . '/includes/components/section-header.php';
             <!-- AJAX Status Feedback Container -->
             <div id="contactFormFeedback" class="hidden text-sm p-4 rounded-xl"></div>
 
-            <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <span class="text-xs text-slate-600 flex items-center gap-1.5 font-medium">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 Confidential NDA Protected
               </span>
 
-              <button type="submit" id="contactSubmitBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-electric-600 to-blue-700 hover:from-electric-500 hover:to-blue-600 transition-all flex items-center justify-center gap-2 shadow-xl shadow-electric-600/30">
-                <span>Submit Inquiry</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <button type="button" id="contactSendWhatsAppBtn" class="w-full sm:w-auto px-5 py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Send on WhatsApp</span>
+                </button>
+                <button type="submit" id="contactSubmitBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-electric-600 to-blue-700 hover:from-electric-500 hover:to-blue-600 transition-all flex items-center justify-center gap-2 shadow-xl shadow-electric-600/30">
+                  <span>Submit Inquiry</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
             </div>
 
-            <div class="pt-2 text-center sm:text-right">
-              <a href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I would like to discuss our project scope on WhatsApp.'); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors">
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+              <a href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>" download="VIVEK_TECH_Company_Brochure.pdf" data-track-brochure="contact_page_pdf" class="inline-flex items-center gap-1.5 font-semibold text-electric-600 hover:text-electric-700 transition-colors">
+                <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+                <span>Download Company Brochure (PDF)</span>
+              </a>
+              <a href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I would like to discuss our project scope on WhatsApp.'); ?>" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 hover:text-emerald-800 transition-colors">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-                <span>Prefer instant chat? Connect on WhatsApp (+91 93349 68355) &rarr;</span>
+                <span>Direct WhatsApp: +91 93349 68355 &rarr;</span>
               </a>
             </div>
 
@@ -426,8 +436,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contactPageForm');
   const feedback = document.getElementById('contactFormFeedback');
   const submitBtn = document.getElementById('contactSubmitBtn');
+  const sendWaBtn = document.getElementById('contactSendWhatsAppBtn');
 
   if (!form) return;
+
+  if (sendWaBtn) {
+    sendWaBtn.addEventListener('click', () => {
+      const name = document.getElementById('contactName')?.value.trim() || '';
+      const phone = document.getElementById('contactPhone')?.value.trim() || '';
+      const service = document.getElementById('contactService')?.value || '';
+      const budget = document.getElementById('contactBudget')?.value || '';
+      const message = document.getElementById('contactMessage')?.value.trim() || '';
+
+      let waText = 'Hi VIVEK TECH, I want to enquire about a project.';
+      if (name) waText += ` Name: ${name}.`;
+      if (phone) waText += ` Phone: ${phone}.`;
+      if (service) waText += ` Service: ${service}.`;
+      if (budget && budget !== 'Not Specified') waText += ` Budget: ${budget}.`;
+      if (message) waText += ` Details: ${message}`;
+
+      if (typeof window.vtTrackEvent === 'function') {
+        window.vtTrackEvent('whatsapp_enquiry', { label: 'contact_form_whatsapp', service: service });
+      }
+      window.open(`https://wa.me/919334968355?text=${encodeURIComponent(waText)}`, '_blank', 'noopener,noreferrer');
+    });
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

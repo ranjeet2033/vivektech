@@ -9,7 +9,7 @@ require_once __DIR__ . '/includes/header.php';
   <!-- ==========================================
        SECTION 1: FULL-SCREEN INTERACTIVE 3D HERO (WITH ADVERT WAVE SHADER)
   =========================================== -->
-  <section id="hero" class="advert-wave-hero relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[calc(100vh-4.5rem)] lg:flex lg:items-center overflow-hidden bg-navy-950 bg-grid-dark">
+  <section id="hero" class="advert-wave-hero relative pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 lg:min-h-[calc(100vh-4.5rem)] lg:flex lg:items-center overflow-hidden bg-navy-950 bg-grid-dark">
     <!-- Ambient Lighting Glows Behind 3D Visual -->
     <div class="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-electric-500/18 rounded-full blur-[120px] pointer-events-none"></div>
     <div class="absolute top-1/2 right-10 sm:right-1/4 translate-x-1/4 -translate-y-1/2 w-[320px] sm:w-[480px] h-[320px] sm:h-[480px] bg-gradient-to-tr from-electric-600/20 via-cyan-500/15 to-yukt-orange/20 rounded-full blur-[130px] pointer-events-none"></div>
@@ -63,6 +63,35 @@ require_once __DIR__ . '/includes/header.php';
               <i data-lucide="message-square-dot" class="w-4 h-4 text-white"></i>
               <span>Start Project — WhatsApp</span>
               <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+          </div>
+
+          <!-- Quick Offer & Brochure Action Strip -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button
+              type="button"
+              class="open-offer-modal-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-300 text-xs font-semibold transition-all"
+            >
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-yukt-orange"></i>
+              <span>Claim 25% OFF Launch Offer</span>
+            </button>
+            <a
+              href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>"
+              download="VIVEK_TECH_Company_Brochure.pdf"
+              data-track-brochure="hero_pdf"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white text-xs font-semibold transition-all"
+            >
+              <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Download Brochure (PDF)</span>
+            </a>
+            <a
+              href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-brochure="hero_view"
+              class="inline-flex items-center gap-1.5 text-xs font-mono text-electric-400 hover:text-electric-300 transition-colors"
+            >
+              <span>View 8-Page Brochure &rarr;</span>
             </a>
           </div>
 
@@ -1486,6 +1515,221 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 6B: CLIENT SPECIAL OFFERS & AD LANDING DEALS
+  =========================================== -->
+  <section id="offers" class="relative py-20 lg:py-28 bg-slate-50 text-slate-900 bg-grid-light border-t border-slate-200 overflow-hidden">
+    <div class="absolute top-0 right-1/4 w-96 h-96 bg-yukt-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-electric-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-14 reveal-up">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yukt-orange/15 border border-yukt-orange/30 text-yukt-orangeDark font-mono text-xs uppercase tracking-widest font-bold">
+          <span class="w-2 h-2 rounded-full bg-yukt-orange animate-ping"></span>
+          <span><?php echo htmlspecialchars(OFFER_BADGE); ?> &bull; CODE: <?php echo htmlspecialchars(OFFER_CODE); ?></span>
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+          Exclusive <span class="text-gradient-brand">Client Launch Offers</span>
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+          <?php echo htmlspecialchars(OFFER_SUBTEXT); ?>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <?php foreach ($PROMO_OFFERS as $offer): ?>
+          <?php
+            $accentBorder = 'hover:border-electric-500/50';
+            $badgeClass = 'bg-electric-500/10 text-electric-700 border-electric-500/25';
+            if ($offer['accent'] === 'orange') {
+              $accentBorder = 'border-yukt-orange/40 hover:border-yukt-orange';
+              $badgeClass = 'bg-yukt-orange/15 text-yukt-orangeDark border-yukt-orange/30';
+            } elseif ($offer['accent'] === 'emerald') {
+              $accentBorder = 'hover:border-emerald-500/50';
+              $badgeClass = 'bg-emerald-500/10 text-emerald-700 border-emerald-500/25';
+            } elseif ($offer['accent'] === 'purple') {
+              $accentBorder = 'hover:border-purple-500/50';
+              $badgeClass = 'bg-purple-500/10 text-purple-700 border-purple-500/25';
+            }
+          ?>
+          <article class="bg-white rounded-3xl p-6 border-2 border-slate-200/90 <?php echo $accentBorder; ?> shadow-xl shadow-slate-900/[0.04] flex flex-col justify-between transition-all hover:-translate-y-1 reveal-up">
+            <div class="space-y-4">
+              <div class="inline-flex items-center px-2.5 py-1 rounded-full border text-[10px] font-mono font-bold uppercase tracking-wider <?php echo $badgeClass; ?>">
+                <?php echo htmlspecialchars($offer['badge']); ?>
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold text-xl text-slate-900 leading-snug">
+                  <?php echo htmlspecialchars($offer['title']); ?>
+                </h3>
+                <div class="text-xs font-mono font-bold text-emerald-700 mt-1">
+                  <?php echo htmlspecialchars($offer['offer_tag']); ?>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                <?php echo htmlspecialchars($offer['desc']); ?>
+              </p>
+
+              <ul class="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-700">
+                <?php foreach ($offer['highlights'] as $item): ?>
+                  <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                    <span><?php echo htmlspecialchars($item); ?></span>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+
+            <div class="pt-5 mt-5 border-t border-slate-100 space-y-2">
+              <a
+                href="<?php echo getWhatsAppUrl($offer['wa_message']); ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3 px-4 rounded-xl font-display font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition-all"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Claim on WhatsApp</span>
+              </a>
+              <button
+                type="button"
+                data-offer="<?php echo htmlspecialchars($offer['title']); ?>"
+                class="open-offer-modal-btn w-full py-2 px-3 rounded-xl font-mono text-[11px] font-semibold text-slate-600 hover:text-electric-600 bg-slate-100 hover:bg-electric-50 transition-colors"
+              >
+                Customize Quote &rarr;
+              </button>
+            </div>
+          </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SECTION 6C: OFFICIAL COMPANY BROCHURE SHOWCASE
+  =========================================== -->
+  <section id="brochure" class="relative py-20 lg:py-28 bg-navy-950 text-white bg-grid-dark border-t border-white/10 overflow-hidden">
+    <div class="absolute top-1/3 left-0 w-96 h-96 bg-electric-500/15 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-10 w-96 h-96 bg-yukt-orange/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left Column: Brochure Copy & Download Actions (6 Cols) -->
+        <div class="lg:col-span-6 space-y-6 reveal-up">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/10 text-electric-400 font-mono text-xs uppercase tracking-widest">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-yukt-orange"></i>
+            <span>Official 2026 Company Profile</span>
+          </div>
+
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-tight">
+            Download the <span class="text-gradient-electric">VIVEK TECH Brochure</span>
+          </h2>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Explore our complete 8-page corporate brochure covering web architecture, custom software &amp; ERP/CRM, AI &amp; WhatsApp automation, performance marketing, and direct leadership contact QR codes.
+          </p>
+
+          <!-- Brochure Highlights -->
+          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-2.5">
+              <i data-lucide="file-text" class="w-4 h-4 text-electric-400 shrink-0"></i>
+              <span>8-Page Print-Ready A4 PDF</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-2.5">
+              <i data-lucide="layers" class="w-4 h-4 text-yukt-orange shrink-0"></i>
+              <span>All 8 Core Tech Services</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-2.5">
+              <i data-lucide="qr-code" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span>Direct WhatsApp &amp; Web QR</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <span>100% IP &amp; NDA Standards</span>
+            </div>
+          </div>
+
+          <!-- Brochure Action Buttons -->
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+            <a
+              href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>"
+              download="VIVEK_TECH_Company_Brochure.pdf"
+              data-track-brochure="section_pdf_download"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-display font-bold text-sm text-white bg-gradient-to-r from-electric-600 to-blue-700 hover:from-electric-500 hover:to-blue-600 shadow-xl shadow-electric-600/30 border border-electric-400/30 transition-all hover:-translate-y-0.5"
+            >
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download Brochure (PDF)</span>
+            </a>
+
+            <a
+              href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-brochure="section_interactive_view"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-all"
+            >
+              <i data-lucide="external-link" class="w-4 h-4 text-electric-400"></i>
+              <span>View Interactive Edition</span>
+            </a>
+
+            <a
+              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I downloaded your Company Brochure and would like to discuss a project.'); ?>"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/30 shadow-lg shadow-emerald-600/20 transition-all"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Discuss on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Brochure Visual Preview Spread (6 Cols) -->
+        <div class="lg:col-span-6 reveal-up">
+          <div class="glass-dark rounded-3xl p-4 sm:p-6 border border-white/15 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-white/10">
+              <span>VIVEK_TECH_Company_Brochure.pdf</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">2026 Edition</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-stretch">
+              <!-- Main Cover Preview -->
+              <a
+                href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-brochure="preview_cover_click"
+                class="col-span-8 rounded-2xl overflow-hidden border border-white/15 hover:border-electric-400 transition-all group shadow-xl block bg-navy-900"
+              >
+                <img
+                  src="brochure/previews/page-1.png"
+                  alt="VIVEK TECH Company Brochure Cover Preview"
+                  loading="lazy"
+                  class="w-full h-auto object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                >
+              </a>
+
+              <!-- Stacked Page Thumbnails -->
+              <div class="col-span-4 flex flex-col justify-between gap-2.5">
+                <a href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>#page-3" target="_blank" rel="noopener noreferrer" data-track-brochure="preview_p3" class="rounded-xl overflow-hidden border border-white/15 hover:border-electric-400 transition-colors block bg-white">
+                  <img src="brochure/previews/page-3.png" alt="Brochure Web Services Page" loading="lazy" class="w-full h-auto object-cover">
+                </a>
+                <a href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>#page-5" target="_blank" rel="noopener noreferrer" data-track-brochure="preview_p5" class="rounded-xl overflow-hidden border border-white/15 hover:border-electric-400 transition-colors block bg-white">
+                  <img src="brochure/previews/page-5.png" alt="Brochure AI Automation Page" loading="lazy" class="w-full h-auto object-cover">
+                </a>
+                <a href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>#page-8" target="_blank" rel="noopener noreferrer" data-track-brochure="preview_p8" class="rounded-xl overflow-hidden border border-white/15 hover:border-electric-400 transition-colors block bg-navy-900">
+                  <img src="brochure/previews/page-8.png" alt="Brochure Contact and QR Codes Page" loading="lazy" class="w-full h-auto object-cover">
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 

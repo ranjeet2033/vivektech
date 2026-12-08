@@ -100,7 +100,10 @@
         <div class="lg:col-span-3 space-y-3">
           <div class="font-mono text-xs uppercase tracking-widest text-white">Company &amp; Work</div>
           <ul class="space-y-2 text-xs sm:text-sm">
-            <li><a href="service-catalogue.php" class="text-electric-400 hover:text-electric-300 font-semibold transition-colors flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 140+ Services Directory</a></li>
+            <li><a href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>" download="VIVEK_TECH_Company_Brochure.pdf" data-track-brochure="footer_pdf" class="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors flex items-center gap-1"><i data-lucide="file-down" class="w-3.5 h-3.5"></i> Download Brochure (PDF)</a></li>
+            <li><a href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>" target="_blank" rel="noopener noreferrer" data-track-brochure="footer_view" class="hover:text-white transition-colors flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5 text-electric-400"></i> Interactive Brochure (8 Pages)</a></li>
+            <li><a href="index.php#offers" class="text-amber-300 hover:text-amber-200 font-semibold transition-colors flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-yukt-orange"></i> Client Special Offers (25% OFF)</a></li>
+            <li><a href="service-catalogue.php" class="text-electric-400 hover:text-electric-300 font-semibold transition-colors flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5"></i> 140+ Services Directory</a></li>
             <li><a href="partner.php" class="text-yukt-orange hover:text-amber-400 font-semibold transition-colors flex items-center gap-1"><i data-lucide="store" class="w-3.5 h-3.5"></i> Digital Partner Program</a></li>
             <li><a href="partner-login.php" class="hover:text-white transition-colors">Partner Portal Login</a></li>
             <li><a href="services.php" class="hover:text-white transition-colors">All Services Hub</a></li>
@@ -184,9 +187,10 @@
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with Vivek Tech (+91 93349 68355)"
-        class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-emerald-500 text-white flex items-center justify-center shadow-2xl shadow-emerald-500/40 border border-emerald-300/40 transition-transform hover:scale-105"
+        style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);"
+        class="w-14 h-14 rounded-2xl text-white flex items-center justify-center shadow-2xl shadow-emerald-500/45 border border-emerald-300/50 transition-transform hover:scale-105"
       >
-        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true"><path d="M12.031 2C6.506 2 2.025 6.481 2.025 12.006c0 1.763.461 3.485 1.337 5.002L2 22l5.119-1.342a9.97 9.97 0 0 0 4.912 1.292h.005c5.524 0 10.005-4.481 10.005-10.006C22.041 6.481 17.556 2 12.031 2zM17.856 16.228c-.246.692-1.434 1.325-1.99 1.404-.51.073-1.153.104-1.86-.121-.428-.136-.977-.318-1.681-.622-2.957-1.277-4.888-4.252-5.035-4.448-.147-.196-1.202-1.599-1.202-3.05 0-1.451.76-2.164 1.03-2.459.27-.295.588-.369.784-.369.196 0 .392.002.564.01.181.009.423-.069.662.504.246.59.835 2.036.908 2.183.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.31.384-.442.515-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.042 1.127 1.005 2.078 1.317 2.372 1.464.295.147.467.123.639-.074.172-.196.737-.86.933-1.155.196-.295.392-.246.662-.147.27.098 1.718.81 2.012.957.295.147.491.221.564.344.074.123.074.712-.172 1.404z"/></svg>
       </a>
     </div>
   </div>
@@ -194,11 +198,16 @@
   <!-- Reusable Quote Estimate Modal Component -->
   <?php require_once __DIR__ . '/components/modal-quote.php'; ?>
 
+  <!-- Global Client Offer & Ad-Landing Enquiry Modal -->
+  <?php require_once __DIR__ . '/components/offer-popup.php'; ?>
+
   <?php
   $waveFile = __DIR__ . '/../assets/js/advert-wave.js';
   $waveVersion = defined('APP_VERSION') ? APP_VERSION . '.' . (file_exists($waveFile) ? filemtime($waveFile) : time()) : time();
   $appFile = __DIR__ . '/../assets/js/app.js';
   $appVersion = defined('APP_VERSION') ? APP_VERSION . '.' . (file_exists($appFile) ? filemtime($appFile) : time()) : time();
+  $adsFile = __DIR__ . '/../assets/js/ads-offers.js';
+  $adsVersion = defined('APP_VERSION') ? APP_VERSION . '.' . (file_exists($adsFile) ? filemtime($adsFile) : time()) : time();
   ?>
   <!-- Interactive 3D WebGL Wave Engine (AdvertResources Shader with Cache Busting) -->
   <script src="assets/js/advert-wave.js?v=<?php echo $waveVersion; ?>"></script>
@@ -206,11 +215,18 @@
   <!-- App Core JavaScript (with Dynamic Cache Busting) -->
   <script src="assets/js/app.js?v=<?php echo $appVersion; ?>"></script>
 
+  <!-- Ad Attribution, Conversion Tracking & Client Offer Popup -->
+  <script src="assets/js/ads-offers.js?v=<?php echo $adsVersion; ?>"></script>
+
   <!-- Global Widget Handlers & Lucide Icon Renderer -->
   <script>
     (function() {
       // SVGs for brand / social media icons not bundled in standard Lucide
+      const whatsappLogoSvg = '<svg class="__CLS__" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true"><path d="M12.031 2C6.506 2 2.025 6.481 2.025 12.006c0 1.763.461 3.485 1.337 5.002L2 22l5.119-1.342a9.97 9.97 0 0 0 4.912 1.292h.005c5.524 0 10.005-4.481 10.005-10.006C22.041 6.481 17.556 2 12.031 2zM17.856 16.228c-.246.692-1.434 1.325-1.99 1.404-.51.073-1.153.104-1.86-.121-.428-.136-.977-.318-1.681-.622-2.957-1.277-4.888-4.252-5.035-4.448-.147-.196-1.202-1.599-1.202-3.05 0-1.451.76-2.164 1.03-2.459.27-.295.588-.369.784-.369.196 0 .392.002.564.01.181.009.423-.069.662.504.246.59.835 2.036.908 2.183.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.31.384-.442.515-.147.147-.301.307-.129.602.172.295.764 1.261 1.641 2.042 1.127 1.005 2.078 1.317 2.372 1.464.295.147.467.123.639-.074.172-.196.737-.86.933-1.155.196-.295.392-.246.662-.147.27.098 1.718.81 2.012.957.295.147.491.221.564.344.074.123.074.712-.172 1.404z"/></svg>';
       const brandSVGs = {
+        whatsapp: whatsappLogoSvg,
+        'message-circle': whatsappLogoSvg,
+        'message-square-dot': whatsappLogoSvg,
         instagram: '<svg class="__CLS__" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>',
         linkedin: '<svg class="__CLS__" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>',
         github: '<svg class="__CLS__" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>',
