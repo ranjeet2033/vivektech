@@ -59,6 +59,28 @@ if (!isset($canonicalUrl)) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<?php $gtmId = defined('GTM_ID') ? GTM_ID : 'GTM-W34FPB97'; ?>
+<?php if ($gtmId !== ''): ?>
+  <!-- Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
+    gtag('config', '<?php echo htmlspecialchars(GOOGLE_ADS_ID, ENT_QUOTES); ?>');
+<?php endif; ?>
+<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== '' && defined('GOOGLE_ADS_WA_LABEL') && GOOGLE_ADS_WA_LABEL !== ''): ?>
+    window.VT_GADS_WA_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . GOOGLE_ADS_WA_LABEL, ENT_QUOTES); ?>';
+<?php endif; ?>
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=<?php echo urlencode($gtmId); ?>"></script>
+  <!-- End Google Tag Manager -->
+<?php endif; ?>
+<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo urlencode(GOOGLE_ADS_ID); ?>"></script>
+<?php endif; ?>
   
   <!-- Cache Control Directives (Ensures Browsers Always Pull Fresh Updates) -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -263,21 +285,6 @@ if (!empty($faqs) && is_array($faqs)) {
 }
 ?>
   <!-- Schema.org Organization, WebSite, Breadcrumb, Service & FAQ Structured Data -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PHQKS4HL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
-    gtag('config', '<?php echo htmlspecialchars(GOOGLE_ADS_ID, ENT_QUOTES); ?>');
-<?php endif; ?>
-<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== '' && defined('GOOGLE_ADS_WA_LABEL') && GOOGLE_ADS_WA_LABEL !== ''): ?>
-    window.VT_GADS_WA_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . GOOGLE_ADS_WA_LABEL, ENT_QUOTES); ?>';
-<?php endif; ?>
-  </script>
-<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo urlencode(GOOGLE_ADS_ID); ?>"></script>
-<?php endif; ?>
 <?php if (defined('META_PIXEL_ID') && META_PIXEL_ID !== ''): ?>
   <!-- Meta Pixel Code -->
   <script>
@@ -293,6 +300,12 @@ if (!empty($faqs) && is_array($faqs)) {
 <?php endif; ?>
 </head>
 <body class="bg-navy-950 text-slate-100 antialiased selection:bg-electric-500 selection:text-white flex flex-col min-h-screen">
+<?php if ($gtmId !== ''): ?>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?php echo htmlspecialchars($gtmId, ENT_QUOTES); ?>"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+<?php endif; ?>
 
   <!-- Accessible Skip Navigation -->
   <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-electric-600 focus:text-white focus:rounded-btn">

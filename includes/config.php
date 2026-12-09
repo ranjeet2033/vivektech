@@ -61,7 +61,8 @@ if (!defined('COMPANY_NAME')) {
 
     // Paid Ads & Conversion Tracking Configuration
     // Paste your Meta Pixel ID or Google Ads ID (AW-XXXXXXXXXX) here when launching campaigns.
-    // GTM (GTM-PHQKS4HL) & UTM attribution work automatically across all pages.
+    // GTM (GTM-W34FPB97) & UTM attribution work automatically across all pages.
+    define('GTM_ID', 'GTM-W34FPB97');
     define('META_PIXEL_ID', '');
     define('GOOGLE_ADS_ID', '');
     define('GOOGLE_ADS_WA_LABEL', '');
