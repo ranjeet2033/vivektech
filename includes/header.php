@@ -5,7 +5,9 @@ if (!headers_sent()) {
 }
 
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/db.php';
+if ($useDatabase ?? true) {
+    require_once __DIR__ . '/db.php';
+}
 require_once __DIR__ . '/components/icons.php';
 require_once __DIR__ . '/components/button.php';
 require_once __DIR__ . '/components/badge.php';
