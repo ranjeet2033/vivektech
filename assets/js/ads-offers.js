@@ -66,14 +66,16 @@
     if (typeof window.gtag === 'function') {
       try {
         window.gtag('event', eventName, detail);
-        if (window.VT_GADS_WA_SEND_TO && (eventName === 'whatsapp_enquiry' || eventName === 'offer_claim_whatsapp')) {
-          window.gtag('event', 'conversion', { send_to: window.VT_GADS_WA_SEND_TO });
-        }
-        if (window.VT_GADS_PHONE_SEND_TO && eventName === 'phone_call_click') {
-          window.gtag('event', 'conversion', { send_to: window.VT_GADS_PHONE_SEND_TO });
-        }
-        if (window.VT_GADS_FORM_SEND_TO && eventName === 'lead_form_submit') {
-          window.gtag('event', 'conversion', { send_to: window.VT_GADS_FORM_SEND_TO });
+        if (!detail.skipGadsConversion) {
+          if (window.VT_GADS_WA_SEND_TO && (eventName === 'whatsapp_enquiry' || eventName === 'offer_claim_whatsapp')) {
+            window.gtag('event', 'conversion', { send_to: window.VT_GADS_WA_SEND_TO });
+          }
+          if (window.VT_GADS_PHONE_SEND_TO && eventName === 'phone_call_click') {
+            window.gtag('event', 'conversion', { send_to: window.VT_GADS_PHONE_SEND_TO });
+          }
+          if (window.VT_GADS_FORM_SEND_TO && eventName === 'lead_form_submit') {
+            window.gtag('event', 'conversion', { send_to: window.VT_GADS_FORM_SEND_TO });
+          }
         }
       } catch (e) {
         // silent
@@ -104,7 +106,8 @@
         trackEvent('whatsapp_enquiry', {
           label: label,
           href: waLink.href,
-          page: window.location.pathname
+          page: window.location.pathname,
+          skipGadsConversion: waLink.hasAttribute('data-offer-whatsapp')
         });
       }
 
@@ -112,7 +115,8 @@
       if (telLink) {
         trackEvent('phone_call_click', {
           label: telLink.getAttribute('href'),
-          page: window.location.pathname
+          page: window.location.pathname,
+          skipGadsConversion: telLink.hasAttribute('data-offer-call')
         });
       }
 
