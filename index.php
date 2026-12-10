@@ -51,7 +51,7 @@ require_once __DIR__ . '/includes/header.php';
               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-electric-600 via-electric-500 to-blue-700 hover:from-electric-500 hover:to-blue-600 shadow-xl shadow-electric-600/30 border border-electric-400/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-electric-400 group w-full sm:w-auto"
             >
               <span>Explore Our Services</span>
-              <i data-lucide="compass" class="w-4 h-4 group-hover:rotate-45 transition-transform duration-300"></i>
+              <?php echo getIconSvg('arrow-right', 'w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300'); ?>
             </a>
 
             <a 
@@ -60,9 +60,9 @@ require_once __DIR__ . '/includes/header.php';
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-yukt-orange to-amber-600 hover:from-yukt-orangeLight hover:to-yukt-orange shadow-xl shadow-yukt-orange/25 border border-amber-400/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-yukt-orange group w-full sm:w-auto"
             >
-              <i data-lucide="message-square-dot" class="w-4 h-4 text-white"></i>
+              <?php echo getIconSvg('whatsapp', 'w-4 h-4 text-white'); ?>
               <span>Start Project — WhatsApp</span>
-              <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              <?php echo getIconSvg('arrow-up-right', 'w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform'); ?>
             </a>
           </div>
 
@@ -72,7 +72,7 @@ require_once __DIR__ . '/includes/header.php';
               type="button"
               class="open-offer-modal-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-300 text-xs font-semibold transition-all"
             >
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-yukt-orange"></i>
+              <?php echo getIconSvg('sparkles', 'w-3.5 h-3.5 text-yukt-orange'); ?>
               <span>Claim 25% OFF Launch Offer</span>
             </button>
             <a
@@ -81,7 +81,7 @@ require_once __DIR__ . '/includes/header.php';
               data-track-brochure="hero_pdf"
               class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white text-xs font-semibold transition-all"
             >
-              <i data-lucide="file-down" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               <span>Download Brochure (PDF)</span>
             </a>
             <a
@@ -99,101 +99,84 @@ require_once __DIR__ . '/includes/header.php';
           <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
             <span class="font-mono uppercase tracking-wider text-[11px] text-slate-400 mr-1 hidden sm:inline">Capabilities:</span>
             <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <i data-lucide="globe" class="w-3.5 h-3.5 text-electric-400"></i> Web &amp; SaaS
+              <?php echo getIconSvg('globe', 'w-3.5 h-3.5 text-electric-400'); ?> Web &amp; SaaS
             </span>
             <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <i data-lucide="cpu" class="w-3.5 h-3.5 text-yukt-orange"></i> AI Automation
+              <?php echo getIconSvg('cpu', 'w-3.5 h-3.5 text-yukt-orange'); ?> AI Automation
             </span>
             <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i> Custom Apps
+              <?php echo getIconSvg('code-2', 'w-3.5 h-3.5 text-emerald-400'); ?> Custom Apps
             </span>
             <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-cyan-400"></i> Digital Growth
+              <?php echo getIconSvg('trending-up', 'w-3.5 h-3.5 text-cyan-400'); ?> Digital Growth
             </span>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Three.js 3D Stage + Floating Glass UI Panels (5 Cols) -->
-        <div class="lg:col-span-5 relative w-full flex items-center justify-center reveal-up">
-          <!-- 3D Stage Container with Responsive Proportional Height -->
-          <div class="relative w-full h-[310px] xs:h-[350px] sm:h-[420px] md:h-[480px] lg:h-[520px] xl:h-[560px] flex items-center justify-center">
-            
-            <!-- Ambient Glow Behind 3D Object -->
-            <div class="absolute inset-4 bg-gradient-to-tr from-electric-500/20 via-cyan-400/10 to-yukt-orange/15 rounded-full blur-2xl pointer-events-none opacity-80"></div>
+        <!-- Right Column: Live IT Cyber-Code & Terminal Animation (5 Cols) -->
+        <div class="lg:col-span-5 relative w-full flex items-center justify-center">
+          <div id="hero-code-stage" class="relative w-full rounded-3xl overflow-hidden border border-electric-400/25 bg-navy-900/90 shadow-2xl shadow-electric-600/20">
+            <!-- Lightweight Matrix / Binary Code Rain Canvas Backdrop -->
+            <canvas id="hero-matrix-canvas" class="absolute inset-0 w-full h-full opacity-35 pointer-events-none"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-b from-navy-950/60 via-navy-900/80 to-navy-950/95 pointer-events-none"></div>
 
-            <!-- 3D WebGL Canvas Container -->
-            <div id="hero-canvas-container" class="w-full h-full relative rounded-3xl overflow-hidden cursor-grab active:cursor-grabbing">
-              <canvas id="hero-3d-canvas" class="w-full h-full block"></canvas>
-
-              <!-- Static Fallback if WebGL is disabled -->
-              <div id="webgl-fallback" class="hidden absolute inset-0 flex items-center justify-center bg-navy-900/90 rounded-3xl border border-white/10 p-6 text-center">
-                <div class="space-y-3">
-                  <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-electric-500 to-yukt-orange flex items-center justify-center shadow-lg">
-                    <i data-lucide="box" class="w-8 h-8 text-white"></i>
+            <!-- Interactive Engineering IDE + Cyber Terminal -->
+            <div class="relative z-10 p-3.5 sm:p-5 flex flex-col gap-3">
+              <!-- Window Header Chrome -->
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                   </div>
-                  <p class="font-display font-semibold text-white text-sm">VIVEK TECH 3D Core Engine</p>
-                  <p class="text-xs text-slate-400">Interactive architectural preview mode active.</p>
+                  <span class="font-mono text-[10px] sm:text-[11px] text-slate-300 truncate ml-1">vivektech-core // <span id="hero-code-filename" class="text-cyan-400">deploy.ts</span></span>
                 </div>
-              </div>
-            </div>
-
-            <!-- Floating Card 1: Web Architecture (Tucked top-left, doesn't block center) -->
-            <div class="hero-float-card absolute top-1 left-1 sm:top-3 sm:left-0 lg:top-6 lg:-left-6 xl:-left-10 z-20 glass-pill rounded-xl sm:rounded-2xl p-2 sm:p-3.5 w-36 xs:w-42 sm:w-50 lg:w-56 animate-float-slow pointer-events-none select-none border border-white/20 shadow-xl">
-              <div class="flex items-center justify-between mb-1 sm:mb-2">
-                <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-wider text-electric-400 flex items-center gap-1 font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-electric-400"></span> Architecture
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-[9px] sm:text-[10px] font-semibold shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span>SYSTEM LIVE</span>
                 </span>
-                <i data-lucide="layout" class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400"></i>
               </div>
-              <div class="text-[11px] sm:text-xs font-semibold text-white mb-1 truncate">Web &amp; SaaS Platforms</div>
-              <div class="w-full bg-white/10 h-1 sm:h-1.5 rounded-full overflow-hidden">
-                <div class="bg-gradient-to-r from-electric-400 to-cyan-400 h-full w-[94%] rounded-full"></div>
-              </div>
-            </div>
 
-            <!-- Floating Card 2: AI Automation (Tucked top-right, doesn't block center) -->
-            <div class="hero-float-card absolute top-1 right-1 sm:top-4 sm:right-0 lg:top-8 lg:-right-6 xl:-right-10 z-20 glass-pill rounded-xl sm:rounded-2xl p-2 sm:p-3.5 w-36 xs:w-42 sm:w-48 lg:w-52 animate-float-delayed pointer-events-none select-none border border-yukt-orange/40 shadow-xl">
-              <div class="flex items-center gap-2 sm:gap-2.5">
-                <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-yukt-orange/20 border border-yukt-orange/40 flex items-center justify-center text-yukt-orange shrink-0">
-                  <i data-lucide="bot" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+              <!-- Interactive File / Stack Tabs -->
+              <div class="flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px]">
+                <button type="button" data-code-tab="web" class="hero-code-tab px-2.5 py-1 rounded-lg bg-electric-500 text-white font-semibold transition-all">
+                  Web &amp; API
+                </button>
+                <button type="button" data-code-tab="ai" class="hero-code-tab px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+                  AI &amp; Bots
+                </button>
+                <button type="button" data-code-tab="sec" class="hero-code-tab px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+                  Cyber &amp; Cloud
+                </button>
+              </div>
+
+              <!-- Animated Live Code Editor Window -->
+              <div class="rounded-2xl bg-navy-950/95 border border-white/10 p-3 sm:p-4 font-mono text-[11px] sm:text-xs leading-relaxed min-h-[168px] sm:min-h-[190px] overflow-hidden shadow-inner">
+                <div id="hero-code-lines" class="space-y-1 text-slate-200"></div>
+                <div class="inline-flex items-center gap-1 mt-1 text-emerald-400">
+                  <span id="hero-typing-line"></span><span class="inline-block w-2 h-3.5 bg-emerald-400 animate-pulse"></span>
                 </div>
-                <div class="min-w-0">
-                  <div class="font-mono text-[8px] sm:text-[9px] text-yukt-orange uppercase font-semibold">Autonomous RAG</div>
-                  <div class="text-[11px] sm:text-xs font-semibold text-white truncate">AI Agent Workflows</div>
+              </div>
+
+              <!-- Live Cyber / DevOps Terminal Output -->
+              <div class="rounded-2xl bg-black/70 border border-emerald-500/25 p-3 font-mono text-[10px] sm:text-[11px] space-y-1.5">
+                <div class="flex items-center justify-between text-slate-400 border-b border-white/10 pb-1">
+                  <span class="text-emerald-400 font-semibold">root@vivektech:~$ ./ship-prod.sh</span>
+                  <span class="text-[9px] text-cyan-400">LATENCY &lt;40ms</span>
                 </div>
+                <div id="hero-terminal-logs" class="space-y-1 text-slate-300 min-h-[58px]"></div>
+              </div>
+
+              <!-- Bottom Status Bar -->
+              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-0.5">
+                <span class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-electric-400"></span>
+                  <span>100% IP &bull; Strict NDA</span>
+                </span>
+                <span class="text-yukt-orange font-semibold">42+ Live Builds</span>
               </div>
             </div>
-
-            <!-- Floating Card 3: Enterprise Telemetry (Desktop Only to keep mobile globe clear) -->
-            <div class="hero-float-card hidden lg:block absolute lg:bottom-12 lg:-left-6 xl:-left-10 z-20 glass-pill rounded-2xl p-3.5 w-56 xl:w-60 animate-float-delayed pointer-events-none select-none border border-emerald-400/30 shadow-xl">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
-                    <i data-lucide="trending-up" class="w-4 h-4"></i>
-                  </div>
-                  <div>
-                    <div class="text-[11px] font-semibold text-white">Full-Stack Delivery</div>
-                    <div class="font-mono text-[10px] text-slate-400">Sub-100ms Latency</div>
-                  </div>
-                </div>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold">100% IP</span>
-              </div>
-            </div>
-
-            <!-- Interactive 3D Scene Mode Switcher Toolbar (Bottom Center of 3D Stage) -->
-            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-30 glass-dark px-2 sm:px-2.5 py-1.5 rounded-xl border border-white/15 flex items-center gap-1 sm:gap-1.5 shadow-xl">
-              <span class="font-mono text-[9px] sm:text-[10px] text-slate-400 px-1.5 hidden xs:inline uppercase">3D CORE:</span>
-              <button type="button" data-hero-mode="orbit" class="hero-mode-btn px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] bg-electric-500 text-white font-medium transition-all active:scale-95">
-                Orbit
-              </button>
-              <button type="button" data-hero-mode="exploded" class="hero-mode-btn px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] text-slate-300 hover:text-white hover:bg-white/10 transition-all active:scale-95">
-                Expand
-              </button>
-              <button type="button" data-hero-mode="pulse" class="hero-mode-btn px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] text-slate-300 hover:text-white hover:bg-white/10 transition-all active:scale-95">
-                Overdrive
-              </button>
-            </div>
-
           </div>
         </div>
       </div>
@@ -1699,304 +1682,170 @@ require_once __DIR__ . '/includes/header.php';
     });
 
     /* -----------------------------------------------------------
-       2. HERO THREE.JS INTERACTIVE 3D SCENE
+       2. HERO LIVE CYBER-CODE MATRIX & TERMINAL ANIMATION
     ----------------------------------------------------------- */
-    function initHero3DScene() {
-      const container = document.getElementById('hero-canvas-container');
-      const canvas = document.getElementById('hero-3d-canvas');
-      const fallback = document.getElementById('webgl-fallback');
-      if (!container || !canvas || typeof THREE === 'undefined') {
-        if (fallback) fallback.classList.remove('hidden');
-        return;
-      }
+    function initHeroCodeStage() {
+      const stage = document.getElementById('hero-code-stage');
+      const matrixCanvas = document.getElementById('hero-matrix-canvas');
+      const codeLinesEl = document.getElementById('hero-code-lines');
+      const typingEl = document.getElementById('hero-typing-line');
+      const terminalEl = document.getElementById('hero-terminal-logs');
+      const filenameEl = document.getElementById('hero-code-filename');
+      const tabs = document.querySelectorAll('.hero-code-tab');
 
-      let renderer;
-      try {
-        renderer = new THREE.WebGLRenderer({
-          canvas: canvas,
-          antialias: true,
-          alpha: true,
-          powerPreference: 'high-performance'
-        });
-      } catch (err) {
-        if (fallback) fallback.classList.remove('hidden');
-        return;
-      }
+      if (!stage) return;
 
-      const width = container.clientWidth || 500;
-      const height = container.clientHeight || 500;
-      renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // Lightweight Matrix Binary/Code Rain (pauses when off-screen)
+      if (matrixCanvas) {
+        const ctx = matrixCanvas.getContext('2d');
+        const chars = '01<>{}[]/=$#VIVEKTECH';
+        let cols = 0;
+        let drops = [];
+        let isVisible = true;
+        let lastFrame = 0;
+        let rafId = null;
 
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-      camera.position.set(0, 0, 7.2);
-
-      // Main Group
-      const coreGroup = new THREE.Group();
-      scene.add(coreGroup);
-
-      // Lighting (Electric Blue + VIVEK TECH Orange + White Rim)
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
-      scene.add(ambientLight);
-
-      const blueLight = new THREE.PointLight(0x0066ff, 3.2, 20);
-      blueLight.position.set(4, 3, 4);
-      scene.add(blueLight);
-
-      const orangeLight = new THREE.PointLight(0xff6b00, 2.8, 20);
-      orangeLight.position.set(-4, -3, 3);
-      scene.add(orangeLight);
-
-      const cyanLight = new THREE.DirectionalLight(0x38bdf8, 1.4);
-      cyanLight.position.set(0, 5, -4);
-      scene.add(cyanLight);
-
-      // 1. Inner Futuristic Metallic/Glass Core (Icosahedron)
-      const innerGeo = new THREE.IcosahedronGeometry(1.35, 1);
-      const innerMat = new THREE.MeshStandardMaterial({
-        color: 0x0b1938,
-        roughness: 0.2,
-        metalness: 0.85,
-        flatShading: true
-      });
-      const innerCore = new THREE.Mesh(innerGeo, innerMat);
-      coreGroup.add(innerCore);
-
-      // 2. Glowing Wireframe Exoskeleton
-      const wireGeo = new THREE.IcosahedronGeometry(1.62, 1);
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.42
-      });
-      const wireCage = new THREE.Mesh(wireGeo, wireMat);
-      coreGroup.add(wireCage);
-
-      // 3. Orbital Gyroscopic Rings (Electric Blue & Brand Orange)
-      const ring1Geo = new THREE.TorusGeometry(2.25, 0.025, 16, 100);
-      const ring1Mat = new THREE.MeshStandardMaterial({
-        color: 0x0066ff,
-        emissive: 0x0044aa,
-        roughness: 0.2,
-        metalness: 0.8
-      });
-      const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-      ring1.rotation.x = Math.PI / 3;
-      coreGroup.add(ring1);
-
-      const ring2Geo = new THREE.TorusGeometry(2.65, 0.02, 16, 100);
-      const ring2Mat = new THREE.MeshStandardMaterial({
-        color: 0xff6b00,
-        emissive: 0x993d00,
-        roughness: 0.3,
-        metalness: 0.7
-      });
-      const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-      ring2.rotation.y = Math.PI / 4;
-      ring2.rotation.x = -Math.PI / 5;
-      coreGroup.add(ring2);
-
-      // 4. Orbiting Satellite Nodes (Representing 6 Services)
-      const satellitesGroup = new THREE.Group();
-      coreGroup.add(satellitesGroup);
-      const satellites = [];
-      const satGeo = new THREE.OctahedronGeometry(0.16, 0);
-
-      for (let i = 0; i < 6; i++) {
-        const isOrange = i % 2 === 1;
-        const satMat = new THREE.MeshStandardMaterial({
-          color: isOrange ? 0xff6b00 : 0x38bdf8,
-          emissive: isOrange ? 0xff6b00 : 0x0066ff,
-          emissiveIntensity: 0.5,
-          roughness: 0.2,
-          metalness: 0.8
-        });
-        const mesh = new THREE.Mesh(satGeo, satMat);
-        const angle = (i / 6) * Math.PI * 2;
-        const radius = 2.45;
-        mesh.position.set(
-          Math.cos(angle) * radius,
-          Math.sin(angle * 2) * 0.7,
-          Math.sin(angle) * radius
-        );
-        satellitesGroup.add(mesh);
-        satellites.push({ mesh, baseAngle: angle, baseRadius: radius });
-      }
-
-      // 5. Ambient Starfield / Particle Cloud
-      const particleCount = window.innerWidth < 768 ? 90 : 180;
-      const particleGeo = new THREE.BufferGeometry();
-      const positions = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount * 3; i++) {
-        positions[i] = (Math.random() - 0.5) * 11;
-      }
-      particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const particleMat = new THREE.PointsMaterial({
-        color: 0x38bdf8,
-        size: 0.045,
-        transparent: true,
-        opacity: 0.75
-      });
-      const particles = new THREE.Points(particleGeo, particleMat);
-      scene.add(particles);
-
-      // Mouse & Touch Parallax Interaction
-      let targetX = 0;
-      let targetY = 0;
-      let isDragging = false;
-      let prevX = 0;
-      let prevY = 0;
-
-      window.addEventListener('mousemove', (e) => {
-        const normX = (e.clientX / window.innerWidth) - 0.5;
-        const normY = (e.clientY / window.innerHeight) - 0.5;
-        targetX = normX * 0.9;
-        targetY = normY * 0.9;
-      });
-
-      container.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-      window.addEventListener('mouseup', () => { isDragging = false; });
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - prevX;
-        const dy = e.clientY - prevY;
-        coreGroup.rotation.y += dx * 0.008;
-        coreGroup.rotation.x += dy * 0.008;
-        prevX = e.clientX;
-        prevY = e.clientY;
-      });
-
-      // Touch rotation support
-      container.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          isDragging = true;
-          prevX = e.touches[0].clientX;
-          prevY = e.touches[0].clientY;
+        function resizeMatrix() {
+          const w = stage.clientWidth || 460;
+          const h = stage.clientHeight || 420;
+          matrixCanvas.width = w;
+          matrixCanvas.height = h;
+          cols = Math.max(12, Math.floor(w / 18));
+          drops = Array.from({ length: cols }, () => Math.floor(Math.random() * 20));
         }
-      }, { passive: true });
-      window.addEventListener('touchend', () => { isDragging = false; });
-      container.addEventListener('touchmove', (e) => {
-        if (!isDragging || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - prevX;
-        const dy = e.touches[0].clientY - prevY;
-        coreGroup.rotation.y += dx * 0.008;
-        coreGroup.rotation.x += dy * 0.008;
-        prevX = e.touches[0].clientX;
-        prevY = e.touches[0].clientY;
-      }, { passive: true });
+        resizeMatrix();
+        window.addEventListener('resize', resizeMatrix, { passive: true });
 
-      // Mode Switcher Buttons (Orbit / Expand / Overdrive)
-      let currentMode = 'orbit';
-      let targetScale = 1;
-      let speedMultiplier = 1;
-
-      document.querySelectorAll('.hero-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentMode = btn.getAttribute('data-hero-mode');
-          document.querySelectorAll('.hero-mode-btn').forEach(b => {
-            b.className = 'hero-mode-btn px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] text-slate-300 hover:text-white hover:bg-white/10 transition-all active:scale-95';
-          });
-          btn.className = 'hero-mode-btn px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] sm:text-[11px] bg-electric-500 text-white font-medium transition-all active:scale-95';
-
-          if (currentMode === 'orbit') {
-            targetScale = 1;
-            speedMultiplier = 1;
-          } else if (currentMode === 'exploded') {
-            targetScale = 1.25;
-            speedMultiplier = 0.65;
-          } else if (currentMode === 'pulse') {
-            targetScale = 1.08;
-            speedMultiplier = 2.6;
+        function drawMatrix(ts) {
+          rafId = null;
+          if (!isVisible) return;
+          if (ts - lastFrame > 65) {
+            lastFrame = ts;
+            ctx.fillStyle = 'rgba(4, 9, 20, 0.16)';
+            ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+            ctx.font = '12px "JetBrains Mono", monospace';
+            for (let i = 0; i < drops.length; i++) {
+              const ch = chars[Math.floor(Math.random() * chars.length)];
+              ctx.fillStyle = (i % 5 === 0) ? '#38BDF8' : ((i % 7 === 0) ? '#FF6B00' : '#10B981');
+              ctx.fillText(ch, i * 18, drops[i] * 18);
+              if (drops[i] * 18 > matrixCanvas.height && Math.random() > 0.975) {
+                drops[i] = 0;
+              }
+              drops[i]++;
+            }
           }
+          rafId = requestAnimationFrame(drawMatrix);
+        }
+
+        if ('IntersectionObserver' in window) {
+          const mObs = new IntersectionObserver((entries) => {
+            isVisible = entries[0].isIntersecting;
+            if (isVisible && !rafId) rafId = requestAnimationFrame(drawMatrix);
+          }, { threshold: 0.02 });
+          mObs.observe(stage);
+        }
+        rafId = requestAnimationFrame(drawMatrix);
+      }
+
+      // Live Code Snippets & Cyber Terminal Presets
+      const codePresets = {
+        web: {
+          filename: 'deploy.ts',
+          lines: [
+            '<span class="text-slate-500">01</span> <span class="text-purple-400">import</span> { createApp } <span class="text-purple-400">from</span> <span class="text-emerald-400">"@vivektech/core"</span>;',
+            '<span class="text-slate-500">02</span> <span class="text-purple-400">const</span> app = <span class="text-cyan-400">createApp</span>({ ssr: <span class="text-yukt-orange">true</span>, lcp: <span class="text-emerald-400">"0.4s"</span> });',
+            '<span class="text-slate-500">03</span> app.<span class="text-cyan-400">connectAds</span>(<span class="text-emerald-400">"GoogleAds"</span>, <span class="text-emerald-400">"WhatsApp"</span>);',
+            '<span class="text-slate-500">04</span> app.<span class="text-cyan-400">shield</span>({ ssl: <span class="text-yukt-orange">true</span>, nda: <span class="text-emerald-400">"strict"</span> });'
+          ],
+          typing: 'await app.deploy("vivektech.online"); // 99/100',
+          logs: [
+            '<span class="text-emerald-400">[OK]</span> Production bundle compiled (0 errors)',
+            '<span class="text-cyan-400">[OK]</span> GTM-W34FPB97 &amp; WhatsApp Lead Active',
+            '<span class="text-amber-300">[LIVE]</span> Edge node deployed in 38ms'
+          ]
+        },
+        ai: {
+          filename: 'ai-agent.py',
+          lines: [
+            '<span class="text-slate-500">01</span> <span class="text-purple-400">from</span> vivektech <span class="text-purple-400">import</span> WhatsAppAgent',
+            '<span class="text-slate-500">02</span> bot = <span class="text-cyan-400">WhatsAppAgent</span>(reply_24x7=<span class="text-yukt-orange">True</span>)',
+            '<span class="text-slate-500">03</span> bot.<span class="text-cyan-400">sync_crm</span>(brochure=<span class="text-emerald-400">"pdf"</span>)',
+            '<span class="text-slate-500">04</span> lead = bot.<span class="text-cyan-400">qualify</span>(client_msg)'
+          ],
+          typing: 'bot.send_quote(client, code="VIVEK25")',
+          logs: [
+            '<span class="text-emerald-400">[AI]</span> Vector RAG synced (140+ services)',
+            '<span class="text-cyan-400">[BOT]</span> WhatsApp auto-reply speed: 0.4s',
+            '<span class="text-amber-300">[SYNC]</span> Hot lead routed to founder desk'
+          ]
+        },
+        sec: {
+          filename: 'security.sh',
+          lines: [
+            '<span class="text-slate-500">01</span> <span class="text-slate-400"># Zero-Trust &amp; 100% IP Pipeline</span>',
+            '<span class="text-slate-500">02</span> vt-sec --tls=<span class="text-emerald-400">1.3</span> --waf=<span class="text-yukt-orange">strict</span>',
+            '<span class="text-slate-500">03</span> vt-git --ip-rights=<span class="text-emerald-400">"100%"</span> --nda',
+            '<span class="text-slate-500">04</span> vt-uptime --sla=<span class="text-cyan-400">99.98%</span> --alert'
+          ],
+          typing: 'echo "[PASS] Zero threats • IP Secured"',
+          logs: [
+            '<span class="text-emerald-400">[PASS]</span> TLS 1.3 + Security Headers active',
+            '<span class="text-cyan-400">[PASS]</span> SQLi &amp; CSRF shields verified',
+            '<span class="text-amber-300">[LOCK]</span> Full source &amp; DB IP ready'
+          ]
+        }
+      };
+
+      let activeKey = 'web';
+      let charIdx = 0;
+      let typeTimer = null;
+      const tabKeys = ['web', 'ai', 'sec'];
+
+      function renderCodeTab(key) {
+        activeKey = key;
+        const data = codePresets[key];
+        if (!data) return;
+
+        tabs.forEach(t => {
+          const isMatch = t.getAttribute('data-code-tab') === key;
+          t.className = isMatch
+            ? 'hero-code-tab px-2.5 py-1 rounded-lg bg-electric-500 text-white font-semibold transition-all'
+            : 'hero-code-tab px-2.5 py-1 rounded-lg bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white transition-all';
+        });
+
+        if (filenameEl) filenameEl.textContent = data.filename;
+        if (codeLinesEl) codeLinesEl.innerHTML = data.lines.map(l => `<div class="truncate">${l}</div>`).join('');
+        if (terminalEl) terminalEl.innerHTML = data.logs.map(l => `<div class="truncate">${l}</div>`).join('');
+
+        if (typeTimer) clearInterval(typeTimer);
+        charIdx = 0;
+        if (typingEl) typingEl.textContent = '';
+        typeTimer = setInterval(() => {
+          if (!typingEl) return;
+          charIdx++;
+          typingEl.textContent = data.typing.slice(0, charIdx);
+          if (charIdx >= data.typing.length) {
+            clearInterval(typeTimer);
+          }
+        }, 28);
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          renderCodeTab(tab.getAttribute('data-code-tab'));
         });
       });
 
-      // Adaptive Camera Distance & Responsive Resize
-      function updateCamera() {
-        const w = container.clientWidth || 500;
-        const h = container.clientHeight || 500;
-        camera.aspect = w / h;
-        if (w < 400) {
-          camera.position.z = 7.8;
-        } else if (w < 640) {
-          camera.position.z = 7.5;
-        } else {
-          camera.position.z = 7.2;
-        }
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-      }
-      updateCamera();
+      renderCodeTab('web');
 
-      window.addEventListener('resize', updateCamera, { passive: true });
-      if (window.ResizeObserver) {
-        new ResizeObserver(updateCamera).observe(container);
-      }
-
-      // Respect prefers-reduced-motion
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        speedMultiplier = 0.15;
-      }
-
-      // Animation Loop (pauses when hero is scrolled out of view)
-      let heroVisible = true;
-      let heroRafId = null;
-      let clock = new THREE.Clock();
-
-      if ('IntersectionObserver' in window) {
-        const heroObs = new IntersectionObserver((entries) => {
-          heroVisible = entries[0].isIntersecting;
-          if (heroVisible && !heroRafId) {
-            animateHero();
-          }
-        }, { threshold: 0.02 });
-        heroObs.observe(container);
-      }
-
-      function animateHero() {
-        heroRafId = null;
-        if (!heroVisible) return;
-        const elapsed = clock.getElapsedTime();
-
-        // Smooth scale interpolation
-        wireCage.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), 0.06);
-
-        // Core & Cage Rotation
-        innerCore.rotation.y += 0.004 * speedMultiplier;
-        innerCore.rotation.x += 0.002 * speedMultiplier;
-        wireCage.rotation.y -= 0.003 * speedMultiplier;
-
-        // Gyro Rings
-        ring1.rotation.z += 0.006 * speedMultiplier;
-        ring2.rotation.y -= 0.005 * speedMultiplier;
-
-        // Orbiting Satellites
-        satellites.forEach((sat, idx) => {
-          const angle = sat.baseAngle + elapsed * 0.45 * speedMultiplier;
-          const r = currentMode === 'exploded' ? sat.baseRadius * 1.2 : sat.baseRadius;
-          sat.mesh.position.x = Math.cos(angle) * r;
-          sat.mesh.position.z = Math.sin(angle) * r;
-          sat.mesh.position.y = Math.sin(angle * 2 + idx) * 0.65;
-          sat.mesh.rotation.y += 0.03;
-        });
-
-        // Gentle mouse parallax
-        coreGroup.rotation.y += (targetX - coreGroup.rotation.y) * 0.04;
-        coreGroup.rotation.x += (targetY - coreGroup.rotation.x) * 0.04;
-
-        particles.rotation.y = elapsed * 0.03;
-
-        renderer.render(scene, camera);
-        heroRafId = requestAnimationFrame(animateHero);
-      }
-
-      animateHero();
+      // Gentle auto-cycle every 6s unless user interacts
+      let autoPaused = false;
+      stage.addEventListener('click', () => { autoPaused = true; }, { once: true });
+      setInterval(() => {
+        if (autoPaused) return;
+        const nextIdx = (tabKeys.indexOf(activeKey) + 1) % tabKeys.length;
+        renderCodeTab(tabKeys[nextIdx]);
+      }, 6000);
     }
 
     /* -----------------------------------------------------------
@@ -2336,49 +2185,49 @@ require_once __DIR__ . '/includes/header.php';
     }
 
     /* -----------------------------------------------------------
-       6. LAZY-LOAD THREE.JS AFTER FIRST PAINT FOR FAST PAGE LOAD
+       6. START CODE ANIMATION IMMEDIATELY & LAZY-LOAD PROCESS 3D
     ----------------------------------------------------------- */
-    function bootLazy3D() {
-      const start3D = () => {
-        initHero3DScene();
-        const processSection = document.getElementById('process');
-        if (processSection && 'IntersectionObserver' in window) {
-          let processMounted = false;
-          const pObs = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting && !processMounted) {
-              processMounted = true;
-              pObs.disconnect();
-              initProcess3DScene();
-            }
-          }, { rootMargin: '250px 0px' });
-          pObs.observe(processSection);
-        } else {
-          initProcess3DScene();
-        }
-      };
-
-      if (typeof THREE !== 'undefined') {
-        start3D();
-        return;
-      }
-
-      const script = document.createElement('script');
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-      script.async = true;
-      script.onload = start3D;
-      script.onerror = function () {
-        const fb = document.getElementById('webgl-fallback');
-        if (fb) fb.classList.remove('hidden');
-      };
-      document.body.appendChild(script);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initHeroCodeStage);
+    } else {
+      initHeroCodeStage();
     }
 
-    if ('requestIdleCallback' in window) {
-      window.addEventListener('DOMContentLoaded', () => {
-        requestIdleCallback(bootLazy3D, { timeout: 350 });
-      });
+    function bootLazyProcess3D() {
+      const processSection = document.getElementById('process');
+      if (!processSection) return;
+
+      const loadThreeAndMount = () => {
+        if (typeof THREE !== 'undefined') {
+          initProcess3DScene();
+          return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+        script.async = true;
+        script.onload = initProcess3DScene;
+        document.body.appendChild(script);
+      };
+
+      if ('IntersectionObserver' in window) {
+        let mounted = false;
+        const pObs = new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting && !mounted) {
+            mounted = true;
+            pObs.disconnect();
+            loadThreeAndMount();
+          }
+        }, { rootMargin: '250px 0px' });
+        pObs.observe(processSection);
+      } else {
+        loadThreeAndMount();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootLazyProcess3D);
     } else {
-      window.addEventListener('load', () => setTimeout(bootLazy3D, 100));
+      bootLazyProcess3D();
     }
   </script>
 

@@ -341,7 +341,7 @@ if (!empty($faqs) && is_array($faqs)) {
               class="px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all inline-flex items-center gap-1 whitespace-nowrap <?php echo ($activePage === 'services') ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'; ?>"
             >
               <span>Services</span>
-              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 group-hover/menu:text-white transition-transform group-hover/menu:rotate-180"></i>
+              <?php echo getIconSvg('chevron-down', 'w-3.5 h-3.5 text-slate-400 group-hover/menu:text-white transition-transform group-hover/menu:rotate-180'); ?>
             </a>
 
             <!-- Dropdown Menu Container with Hover Bridge & 100% Solid Opaque Panel -->
@@ -455,7 +455,7 @@ if (!empty($faqs) && is_array($faqs)) {
           >
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span>WhatsApp Us</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            <?php echo getIconSvg('arrow-up-right', 'w-3.5 h-3.5'); ?>
           </a>
 
           <!-- Quick Mobile WhatsApp Button (< 640px phones) -->
@@ -477,8 +477,8 @@ if (!empty($faqs) && is_array($faqs)) {
             aria-label="Toggle Menu"
             class="xl:hidden p-2 sm:p-2.5 rounded-xl bg-white/[0.08] border border-white/15 text-slate-200 hover:text-white hover:bg-white/15 active:scale-95 transition-all flex-shrink-0 flex items-center justify-center"
           >
-            <span id="menuIconOpen"><i data-lucide="menu" class="w-5 h-5"></i></span>
-            <span id="menuIconClose" class="hidden"><i data-lucide="x" class="w-5 h-5"></i></span>
+            <span id="menuIconOpen"><?php echo getIconSvg('menu', 'w-5 h-5'); ?></span>
+            <span id="menuIconClose" class="hidden"><?php echo getIconSvg('x', 'w-5 h-5'); ?></span>
           </button>
         </div>
       </nav>
