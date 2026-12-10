@@ -157,10 +157,18 @@
 
     function selectOfferBtn(targetBtn) {
       choiceBtns.forEach((btn) => {
-        btn.className = 'offer-choice-btn text-left p-3 rounded-2xl border transition-all bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08] hover:border-white/25';
+        btn.className = 'offer-choice-btn text-left p-2.5 sm:p-3 rounded-xl border transition-all bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08] hover:border-white/25';
+        const chk = btn.querySelector('.offer-check');
+        if (chk) {
+          chk.className = 'offer-check w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] shrink-0 border border-white/20 text-transparent';
+        }
       });
       if (targetBtn) {
-        targetBtn.className = 'offer-choice-btn text-left p-3 rounded-2xl border transition-all bg-electric-500/20 border-electric-400 text-white shadow-md shadow-electric-500/20';
+        targetBtn.className = 'offer-choice-btn text-left p-2.5 sm:p-3 rounded-xl border transition-all bg-electric-500/20 border-electric-400 text-white shadow-md shadow-electric-500/20';
+        const chk = targetBtn.querySelector('.offer-check');
+        if (chk) {
+          chk.className = 'offer-check w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] shrink-0 bg-electric-400 text-navy-950 font-bold';
+        }
         selectedOffer = targetBtn.getAttribute('data-offer-title') || selectedOffer;
       }
     }
@@ -181,8 +189,9 @@
         }
       }
 
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      modal.classList.add('opacity-100', 'pointer-events-auto');
+      modal.classList.remove('opacity-0', 'invisible', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'visible', 'pointer-events-auto');
+      modal.setAttribute('aria-hidden', 'false');
       if (dialog) {
         dialog.classList.remove('scale-95');
         dialog.classList.add('scale-100');
@@ -196,8 +205,9 @@
     }
 
     function closeOfferModal() {
-      modal.classList.remove('opacity-100', 'pointer-events-auto');
-      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'invisible', 'pointer-events-none');
+      modal.setAttribute('aria-hidden', 'true');
       if (dialog) {
         dialog.classList.add('scale-95');
         dialog.classList.remove('scale-100');
@@ -228,7 +238,7 @@
     });
 
     if (claimBtn) {
-      claimBtn.addEventListener('click', () => {
+      const submitOfferWhatsApp = () => {
         const name = nameInput ? nameInput.value.trim() : '';
         const phoneOrBiz = phoneInput ? phoneInput.value.trim() : '';
         const attrTag = getAttributionTag();
@@ -249,6 +259,16 @@
         const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         closeOfferModal();
+      };
+
+      claimBtn.addEventListener('click', submitOfferWhatsApp);
+      [nameInput, phoneInput].forEach((inp) => {
+        inp?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            submitOfferWhatsApp();
+          }
+        });
       });
     }
 
