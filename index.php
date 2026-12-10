@@ -44,71 +44,74 @@ require_once __DIR__ . '/includes/header.php';
             We engineer <strong class="text-white font-semibold">high-performance websites</strong>, <strong class="text-white font-semibold">custom software</strong>, and <strong class="text-white font-semibold">AI automation</strong> that accelerate business growth.
           </p>
 
-          <!-- Primary & Secondary CTA Buttons -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1 w-full sm:w-auto">
+   
+
+          <!-- Primary & Secondary CTA Buttons (Clean 2-Col Grid on Mobile) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 pt-0.5">
             <a 
               href="#services"
-              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-electric-600 via-electric-500 to-blue-700 hover:from-electric-500 hover:to-blue-600 shadow-xl shadow-electric-600/30 border border-electric-400/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-electric-400 group w-full sm:w-auto"
+              class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-display font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-electric-600 via-electric-500 to-blue-700 hover:from-electric-500 hover:to-blue-600 shadow-xl shadow-electric-600/30 border border-electric-400/40 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-electric-400 group whitespace-nowrap"
             >
-              <span>Explore Our Services</span>
-              <?php echo getIconSvg('arrow-right', 'w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300'); ?>
+              <span>Explore Services</span>
+              <?php echo getIconSvg('arrow-right', 'w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-0.5 transition-transform'); ?>
             </a>
 
             <a 
               href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I want to discuss a project.'); ?>"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-3.5 rounded-xl font-display font-semibold text-sm text-white bg-gradient-to-r from-yukt-orange to-amber-600 hover:from-yukt-orangeLight hover:to-yukt-orange shadow-xl shadow-yukt-orange/25 border border-amber-400/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-yukt-orange group w-full sm:w-auto"
+              class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-display font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-yukt-orange to-amber-600 hover:from-yukt-orangeLight hover:to-yukt-orange shadow-xl shadow-yukt-orange/25 border border-amber-400/40 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-yukt-orange group whitespace-nowrap"
             >
-              <?php echo getIconSvg('whatsapp', 'w-4 h-4 text-white'); ?>
-              <span>Start Project — WhatsApp</span>
-              <?php echo getIconSvg('arrow-up-right', 'w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform'); ?>
+              <?php echo getIconSvg('whatsapp', 'w-4 h-4 text-white shrink-0'); ?>
+              <span class="sm:hidden">WhatsApp Us</span>
+              <span class="hidden sm:inline">Start Project — WhatsApp</span>
+              <?php echo getIconSvg('arrow-up-right', 'w-3.5 h-3.5 sm:w-4 sm:h-4 hidden sm:inline group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform'); ?>
             </a>
           </div>
 
-          <!-- Quick Offer & Brochure Action Strip -->
-          <div class="flex flex-wrap items-center gap-3 pt-1">
+          <!-- Quick Offer & Brochure Action Strip (Symmetric 2-Col on Mobile) -->
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
-              class="open-offer-modal-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-300 text-xs font-semibold transition-all"
+              class="open-offer-modal-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-300 text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap"
             >
-              <?php echo getIconSvg('sparkles', 'w-3.5 h-3.5 text-yukt-orange'); ?>
-              <span>Claim 25% OFF Launch Offer</span>
+              <?php echo getIconSvg('sparkles', 'w-3.5 h-3.5 text-yukt-orange shrink-0'); ?>
+              <span>₹4,999 Launch Offer</span>
             </button>
             <a
               href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>"
               download="VIVEK_TECH_Company_Brochure.pdf"
               data-track-brochure="hero_pdf"
-              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white text-xs font-semibold transition-all"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white text-[11px] sm:text-xs font-semibold transition-all whitespace-nowrap"
             >
-              <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Download Brochure (PDF)</span>
+              <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>Brochure (PDF)</span>
             </a>
             <a
               href="<?php echo htmlspecialchars(BROCHURE_VIEW_URL); ?>"
               target="_blank"
               rel="noopener noreferrer"
               data-track-brochure="hero_view"
-              class="inline-flex items-center gap-1.5 text-xs font-mono text-electric-400 hover:text-electric-300 transition-colors"
+              class="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-electric-400 hover:text-electric-300 transition-colors"
             >
               <span>View 8-Page Brochure &rarr;</span>
             </a>
           </div>
 
-          <!-- Interactive Capability Tags -->
-          <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
+          <!-- Interactive Capability Tags (Symmetric 2x2 Grid on Mobile) -->
+          <div class="pt-3 border-t border-white/10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 text-xs">
             <span class="font-mono uppercase tracking-wider text-[11px] text-slate-400 mr-1 hidden sm:inline">Capabilities:</span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <?php echo getIconSvg('globe', 'w-3.5 h-3.5 text-electric-400'); ?> Web &amp; SaaS
+            <span class="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
+              <?php echo getIconSvg('globe', 'w-3.5 h-3.5 text-electric-400 shrink-0'); ?> <span>Web &amp; SaaS</span>
             </span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <?php echo getIconSvg('cpu', 'w-3.5 h-3.5 text-yukt-orange'); ?> AI Automation
+            <span class="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
+              <?php echo getIconSvg('cpu', 'w-3.5 h-3.5 text-yukt-orange shrink-0'); ?> <span>AI Automation</span>
             </span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <?php echo getIconSvg('code-2', 'w-3.5 h-3.5 text-emerald-400'); ?> Custom Apps
+            <span class="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
+              <?php echo getIconSvg('code-2', 'w-3.5 h-3.5 text-emerald-400 shrink-0'); ?> <span>Custom Apps</span>
             </span>
-            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
-              <?php echo getIconSvg('trending-up', 'w-3.5 h-3.5 text-cyan-400'); ?> Digital Growth
+            <span class="px-2.5 py-1.5 sm:py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300 font-mono text-[11px] flex items-center gap-1.5 hover:bg-white/[0.08] transition-colors">
+              <?php echo getIconSvg('trending-up', 'w-3.5 h-3.5 text-cyan-400 shrink-0'); ?> <span>Google Ads</span>
             </span>
           </div>
         </div>
@@ -191,6 +194,173 @@ require_once __DIR__ . '/includes/header.php';
   </section>
 
   <!-- ==========================================
+       SECTION 1B: AD-READY OFFER & PRICING SLIDER (STARTING ₹4,999)
+  =========================================== -->
+  <?php
+  $sliderPackages = [
+    [
+      'badge' => 'HOT OFFER • 50% OFF',
+      'badgeClass' => 'bg-yukt-orange text-white',
+      'title' => 'Business Website Starter',
+      'price' => '₹4,999',
+      'oldPrice' => '₹9,999',
+      'period' => 'Starting Price',
+      'desc' => 'Perfect for small businesses & Google Ads landing pages to start getting daily WhatsApp enquiries.',
+      'features' => ['Up to 5 Mobile-Friendly Pages', 'Direct WhatsApp & Call Button', 'Free SSL & Basic SEO Setup', '3–5 Days Fast Delivery'],
+      'wa' => 'Hi Vivek Tech, I want to book the Business Website Starter package starting at ₹4,999.',
+      'detailsUrl' => 'website-4999.php',
+      'featured' => true,
+    ],
+    [
+      'badge' => 'MOST POPULAR',
+      'badgeClass' => 'bg-electric-600 text-white',
+      'title' => 'Pro Corporate Website',
+      'price' => '₹11,999',
+      'oldPrice' => '₹18,000',
+      'period' => 'Complete Package',
+      'desc' => 'Custom modern UI/UX with admin CMS, speed optimization, and full ad conversion tracking.',
+      'features' => ['Custom Design + Admin Panel', 'Google & Meta Pixel Ready', 'Sub-Second Core Web Vitals', 'Lead Popup & Brochure Setup'],
+      'wa' => 'Hi Vivek Tech, I am interested in the Pro Corporate Website package (₹11,999).',
+      'detailsUrl' => 'service-website-development.php',
+      'featured' => false,
+    ],
+    [
+      'badge' => 'ADS & LEADS',
+      'badgeClass' => 'bg-emerald-600 text-white',
+      'title' => 'Google & Meta Ads Funnel',
+      'price' => '₹6,999',
+      'oldPrice' => '₹12,000',
+      'period' => 'Campaign Setup',
+      'desc' => 'Targeted Google Search & Meta ad campaigns engineered to bring verified WhatsApp enquiries.',
+      'features' => ['Google & Meta Ad Setup', 'GTM & Conversion Tracking', 'WhatsApp Lead Attribution', 'Ad Copy & Keyword Research'],
+      'wa' => 'Hi Vivek Tech, I want to run Google & Meta Ads (₹6,999 Funnel Setup).',
+      'detailsUrl' => 'service-digital-marketing.php',
+      'featured' => false,
+    ],
+    [
+      'badge' => 'D2C / RETAIL',
+      'badgeClass' => 'bg-purple-600 text-white',
+      'title' => 'E-Commerce Online Store',
+      'price' => '₹14,999',
+      'oldPrice' => '₹24,000',
+      'period' => 'Ready Store',
+      'desc' => 'Complete online shopping store with Razorpay/UPI checkout and instant WhatsApp order alerts.',
+      'features' => ['Product Catalog & Smart Cart', 'Razorpay / UPI Payment Gateway', 'WhatsApp Order Notifications', 'Admin Inventory Dashboard'],
+      'wa' => 'Hi Vivek Tech, I want to launch an E-Commerce Online Store (₹14,999).',
+      'detailsUrl' => 'service-ecommerce-solutions.php',
+      'featured' => false,
+    ],
+  ];
+  ?>
+  <section id="pricing-offers" class="relative py-10 sm:py-14 bg-slate-50 text-slate-900 border-b border-slate-200/80 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <!-- Slider Header & Controls -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yukt-orange/15 border border-yukt-orange/30 text-yukt-orangeDark font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-yukt-orange animate-ping"></span>
+            <span>LIMITED TIME OFFER &bull; CODE: <?php echo htmlspecialchars(OFFER_CODE); ?></span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-slate-900 tracking-tight">
+            Professional Websites Starting at <span class="text-electric-600">₹4,999</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600">
+            Transparent starter packages for businesses ready to launch fast and run Google &amp; Meta Ads.
+          </p>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+          <a href="website-4999.php" class="text-xs font-semibold text-electric-600 hover:text-yukt-orange transition-colors mr-1">
+            Full ₹4,999 Offer &rarr;
+          </a>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="offerSliderPrev" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:border-electric-500 text-slate-700 hover:text-electric-600 flex items-center justify-center shadow-sm transition-colors" aria-label="Previous offer slide">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" id="offerSliderNext" class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:border-electric-500 text-slate-700 hover:text-electric-600 flex items-center justify-center shadow-sm transition-colors" aria-label="Next offer slide">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Snap-Scroll Slider Track -->
+      <div
+        id="offerSliderTrack"
+        class="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3"
+        style="scrollbar-width: none; -ms-overflow-style: none;"
+      >
+        <?php foreach ($sliderPackages as $idx => $pkg): ?>
+          <article class="offer-slide-card w-[85%] sm:w-[48%] lg:w-[32%] shrink-0 snap-start rounded-2xl bg-white <?php echo $pkg['featured'] ? 'border-2 border-yukt-orange shadow-xl shadow-yukt-orange/10' : 'border border-slate-200/90 shadow-md'; ?> p-5 sm:p-6 flex flex-col justify-between transition-all hover:-translate-y-0.5">
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider <?php echo $pkg['badgeClass']; ?>">
+                  <?php echo htmlspecialchars($pkg['badge']); ?>
+                </span>
+                <span class="font-mono text-[11px] text-slate-400 line-through"><?php echo htmlspecialchars($pkg['oldPrice']); ?></span>
+              </div>
+
+              <div>
+                <h3 class="font-display font-bold text-lg text-slate-900 leading-snug">
+                  <?php echo htmlspecialchars($pkg['title']); ?>
+                </h3>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span class="font-display font-extrabold text-3xl text-slate-900 tracking-tight"><?php echo htmlspecialchars($pkg['price']); ?></span>
+                  <span class="text-xs font-mono text-slate-500">/ <?php echo htmlspecialchars($pkg['period']); ?></span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-600 leading-relaxed">
+                <?php echo htmlspecialchars($pkg['desc']); ?>
+              </p>
+
+              <ul class="space-y-1.5 pt-2.5 border-t border-slate-100 text-xs text-slate-700">
+                <?php foreach ($pkg['features'] as $feat): ?>
+                  <li class="flex items-center gap-2">
+                    <?php echo getIconSvg('check-circle-2', 'w-3.5 h-3.5 text-emerald-600 shrink-0'); ?>
+                    <span><?php echo htmlspecialchars($feat); ?></span>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center gap-2">
+              <a
+                href="<?php echo getWhatsAppUrl($pkg['wa']); ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-offer-claim-wa="true"
+                class="flex-1 py-2.5 px-3.5 rounded-xl font-display font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+              >
+                <?php echo getIconSvg('whatsapp', 'w-3.5 h-3.5 text-white shrink-0'); ?>
+                <span>Book on WhatsApp</span>
+              </a>
+              <a
+                href="<?php echo htmlspecialchars($pkg['detailsUrl']); ?>"
+                class="px-3 py-2.5 rounded-xl font-mono text-[11px] font-semibold text-slate-700 hover:text-electric-600 bg-slate-100 hover:bg-electric-50 transition-colors whitespace-nowrap"
+              >
+                Details &rarr;
+              </a>
+            </div>
+          </article>
+        <?php endforeach; ?>
+      </div>
+
+      <!-- Slider Dots -->
+      <div class="flex items-center justify-center gap-2 mt-3" id="offerSliderDots">
+        <?php foreach ($sliderPackages as $idx => $pkg): ?>
+          <button
+            type="button"
+            data-slide-idx="<?php echo $idx; ?>"
+            class="offer-slider-dot h-2 rounded-full transition-all <?php echo ($idx === 0) ? 'w-6 bg-yukt-orange' : 'w-2 bg-slate-300 hover:bg-slate-400'; ?>"
+            aria-label="Go to slide <?php echo $idx + 1; ?>"
+          ></button>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
        SECTION 2: TRUST BAR & 8 CORE TECHNICAL DISCIPLINES
   =========================================== -->
   <section id="services" class="relative pt-10 pb-20 sm:pt-14 sm:pb-24 lg:py-24 bg-slate-50 text-slate-900 bg-grid-light overflow-hidden">
@@ -200,42 +370,42 @@ require_once __DIR__ . '/includes/header.php';
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
 
-      <!-- Google Ads Conversion & Trust Proof Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-14">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0">
-            <?php echo getIconSvg('globe', 'w-5 h-5'); ?>
+      <!-- Google Ads Conversion & Trust Proof Strip (Clean Non-Truncated Mobile Labels) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-12 sm:mb-14">
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm flex items-center gap-2.5 sm:gap-3">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('globe', 'w-4 h-4 sm:w-5 sm:h-5'); ?>
           </div>
           <div class="min-w-0">
-            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">42+ Live Sites</div>
-            <div class="text-[11px] text-slate-500 truncate">Active Client Deployments</div>
+            <div class="font-display font-bold text-sm sm:text-lg text-slate-900 leading-tight">42+ Live Sites</div>
+            <div class="text-[11px] text-slate-500 leading-tight">Client Deployments</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <?php echo getIconSvg('clock', 'w-5 h-5'); ?>
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm flex items-center gap-2.5 sm:gap-3">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('clock', 'w-4 h-4 sm:w-5 sm:h-5'); ?>
           </div>
           <div class="min-w-0">
-            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">24-Hr Scope</div>
-            <div class="text-[11px] text-slate-500 truncate">Transparent Milestone Plan</div>
+            <div class="font-display font-bold text-sm sm:text-lg text-slate-900 leading-tight">24-Hr Scope</div>
+            <div class="text-[11px] text-slate-500 leading-tight">Fast Proposal Plan</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-50 text-yukt-orange flex items-center justify-center shrink-0">
-            <?php echo getIconSvg('shield-check', 'w-5 h-5'); ?>
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm flex items-center gap-2.5 sm:gap-3">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 text-yukt-orange flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('shield-check', 'w-4 h-4 sm:w-5 sm:h-5'); ?>
           </div>
           <div class="min-w-0">
-            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">100% IP Rights</div>
-            <div class="text-[11px] text-slate-500 truncate">Full Source Code Ownership</div>
+            <div class="font-display font-bold text-sm sm:text-lg text-slate-900 leading-tight">100% IP Rights</div>
+            <div class="text-[11px] text-slate-500 leading-tight">Source Ownership</div>
           </div>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-            <?php echo getIconSvg('users', 'w-5 h-5'); ?>
+        <div class="bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm flex items-center gap-2.5 sm:gap-3">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('users', 'w-4 h-4 sm:w-5 sm:h-5'); ?>
           </div>
           <div class="min-w-0">
-            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">Senior Architects</div>
-            <div class="text-[11px] text-slate-500 truncate">Direct WhatsApp Access</div>
+            <div class="font-display font-bold text-sm sm:text-lg text-slate-900 leading-tight">Senior Team</div>
+            <div class="text-[11px] text-slate-500 leading-tight">Direct WhatsApp</div>
           </div>
         </div>
       </div>
@@ -2185,12 +2355,60 @@ require_once __DIR__ . '/includes/header.php';
     }
 
     /* -----------------------------------------------------------
-       6. START CODE ANIMATION IMMEDIATELY & LAZY-LOAD PROCESS 3D
+       6. START CODE ANIMATION, OFFER SLIDER & LAZY-LOAD PROCESS 3D
     ----------------------------------------------------------- */
+    function initOfferSlider() {
+      const track = document.getElementById('offerSliderTrack');
+      const prevBtn = document.getElementById('offerSliderPrev');
+      const nextBtn = document.getElementById('offerSliderNext');
+      const dots = document.querySelectorAll('.offer-slider-dot');
+      if (!track) return;
+
+      const cards = track.querySelectorAll('.offer-slide-card');
+      let currentIdx = 0;
+
+      function updateDots(idx) {
+        dots.forEach((d, i) => {
+          d.className = (i === idx)
+            ? 'offer-slider-dot h-2 rounded-full transition-all w-6 bg-yukt-orange'
+            : 'offer-slider-dot h-2 rounded-full transition-all w-2 bg-slate-300 hover:bg-slate-400';
+        });
+      }
+
+      function goToSlide(idx) {
+        if (!cards.length) return;
+        currentIdx = (idx + cards.length) % cards.length;
+        const target = cards[currentIdx];
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        updateDots(currentIdx);
+      }
+
+      prevBtn?.addEventListener('click', () => goToSlide(currentIdx - 1));
+      nextBtn?.addEventListener('click', () => goToSlide(currentIdx + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goToSlide(parseInt(dot.getAttribute('data-slide-idx'), 10) || 0));
+      });
+
+      let sliderPaused = false;
+      track.addEventListener('mouseenter', () => { sliderPaused = true; });
+      track.addEventListener('mouseleave', () => { sliderPaused = false; });
+      track.addEventListener('touchstart', () => { sliderPaused = true; }, { passive: true });
+
+      setInterval(() => {
+        if (!sliderPaused && window.innerWidth < 1024) {
+          goToSlide(currentIdx + 1);
+        }
+      }, 4500);
+    }
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initHeroCodeStage);
+      document.addEventListener('DOMContentLoaded', () => {
+        initHeroCodeStage();
+        initOfferSlider();
+      });
     } else {
       initHeroCodeStage();
+      initOfferSlider();
     }
 
     function bootLazyProcess3D() {

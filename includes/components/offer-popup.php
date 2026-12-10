@@ -1,4 +1,4 @@
-<?php if (defined('OFFER_ENABLED') && OFFER_ENABLED): ?>
+<?php if (defined('OFFER_ENABLED') && OFFER_ENABLED && (!isset($showOfferPopup) || $showOfferPopup !== false)): ?>
 <!-- ==========================================
      FLOATING CLIENT OFFER TRIGGER PILL (BOTTOM-LEFT)
 =========================================== -->
@@ -12,7 +12,7 @@
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
       <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
     </span>
-    <span>25% OFF</span>
+    <span>₹4,999 Offer</span>
   </button>
 </div>
 
@@ -51,13 +51,13 @@
       <!-- Badge & Short Title -->
       <div class="space-y-1.5 pr-7">
         <span class="inline-block px-2.5 py-0.5 rounded-full bg-yukt-orange/20 border border-yukt-orange/40 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider">
-          CODE: <?php echo htmlspecialchars(OFFER_CODE); ?> &bull; 25% OFF
+          CODE: <?php echo htmlspecialchars(OFFER_CODE); ?> &bull; STARTING ₹4,999
         </span>
         <h3 id="offerModalTitle" class="font-display font-bold text-xl text-white leading-snug">
-          Special Client Offer!
+          Website Starting @ ₹4,999!
         </h3>
         <p class="text-xs text-slate-300 leading-relaxed">
-          Get up to <strong class="text-white">25% OFF</strong> on Websites, Software, Ads &amp; AI Automation.
+          Launch your business website, software, or Google Ads funnel with up to <strong class="text-white">25% OFF</strong>.
         </p>
       </div>
 
@@ -69,6 +69,9 @@
             id="offerServiceSelect"
             class="w-full px-3 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-electric-400 cursor-pointer"
           >
+            <option value="<?php echo htmlspecialchars(defined('WEBSITE_OFFER_SERVICE') ? WEBSITE_OFFER_SERVICE : 'Business Website — ₹4,999 offer'); ?>">
+              <?php echo htmlspecialchars(defined('WEBSITE_OFFER_SERVICE') ? WEBSITE_OFFER_SERVICE : 'Business Website — ₹4,999 offer'); ?>
+            </option>
             <?php foreach ($PROMO_OFFERS as $offer): ?>
               <option value="<?php echo htmlspecialchars($offer['title'] . ' (' . $offer['offer_tag'] . ')'); ?>">
                 <?php echo htmlspecialchars($offer['title']); ?>

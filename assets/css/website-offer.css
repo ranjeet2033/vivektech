@@ -1,0 +1,41 @@
+.website-offer {
+    background: radial-gradient(ellipse at 12% 0, #163457, transparent 65%), #070f21;
+    color: #edf5ff;
+    padding: clamp(2rem, 6vw, 5.5rem) 1.25rem;
+}
+.website-offer__layout {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    margin: auto;
+    max-width: 70rem;
+}
+.website-offer h1,
+.website-offer h2 {
+    font-weight: 750;
+    letter-spacing: -.035em;
+    line-height: 1.13;
+}
+.website-offer h1 { font-size: clamp(2.15rem, 5.5vw, 4.1rem); max-width: 13ch; }
+.website-offer h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin-bottom: 1rem; }
+.website-offer__intro p { color: #c4d3e7; line-height: 1.6; margin-top: .85rem; max-width: 32rem; }
+.website-offer__intro .website-offer__price { color: #fff; font-size: 1.25rem; }
+.website-offer__price strong { color: #8edcff; font-size: clamp(2rem, 5vw, 3.5rem); }
+.website-offer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem; margin-top: 1.25rem; }
+.website-offer a { text-underline-offset: .2em; }
+.website-offer__actions a:not(.website-offer__button) { color: #b9eaff; padding-block: .7rem; text-decoration: underline; }
+.website-offer__button { background: #b4e7ff; border-radius: .65rem; color: #0b2745; display: inline-block; font-weight: 750; padding: .75rem 1rem; text-align: center; }
+.website-offer__button:hover { background: #d5f4ff; }
+.website-offer__button:disabled { opacity: .6; cursor: wait; }
+.website-offer a:focus-visible, .website-offer button:focus-visible { outline: 3px solid #4dc4ff; outline-offset: 3px; }
+.website-offer__panel { background: #f5f9ff; border-radius: 1.15rem; color: #10253d; padding: clamp(1.1rem, 4vw, 2rem); scroll-margin-top: 7rem; }
+.website-offer__fields { display: grid; gap: .85rem; }
+.website-offer__fields label { display: grid; gap: .3rem; font-weight: 650; }
+.website-offer__fields small { color: #435571; font-weight: 450; }
+.website-offer__fields input, .website-offer__fields textarea { background: #fff; border: 1px solid #a4b7cd; border-radius: .55rem; color: #10253d; font: inherit; font-weight: 450; padding: .6rem .7rem; width: 100%; }
+.website-offer__privacy { color: #435571; font-size: .85rem; margin-block: .85rem; }
+.website-offer__privacy a { text-decoration: underline; }
+.website-offer__feedback { margin-top: .75rem; font-weight: 650; }
+.website-offer__feedback[data-error] { color: #9b2825; }
+@media (min-width: 52rem) {
+    .website-offer__layout { grid-template-columns: 1.05fr minmax(0, 1fr); align-items: center; }
+}

@@ -532,16 +532,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (data.success) {
         feedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
         feedback.innerHTML = `<strong>Inquiry Received!</strong> ${data.message}`;
+        if (typeof window.vtTrackEvent === 'function') {
+          window.vtTrackEvent('lead_form_submit', { label: 'contact_page_form', service: serviceInput.value });
+        }
         form.reset();
       } else {
         feedback.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
         feedback.innerHTML = `<strong>Error:</strong> ${data.message || 'Please check your inputs.'}`;
       }
     } catch (err) {
-      feedback.classList.remove('hidden');
-      feedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-      feedback.innerHTML = 'Thank you! Your inquiry has been received. Our solutions team will contact you.';
-      form.reset();
+      feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200');
+      feedback.textContent = 'The enquiry could not be confirmed. Please try again, call or use WhatsApp.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = origText;

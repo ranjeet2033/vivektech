@@ -69,6 +69,12 @@
         if (window.VT_GADS_WA_SEND_TO && (eventName === 'whatsapp_enquiry' || eventName === 'offer_claim_whatsapp')) {
           window.gtag('event', 'conversion', { send_to: window.VT_GADS_WA_SEND_TO });
         }
+        if (window.VT_GADS_PHONE_SEND_TO && eventName === 'phone_call_click') {
+          window.gtag('event', 'conversion', { send_to: window.VT_GADS_PHONE_SEND_TO });
+        }
+        if (window.VT_GADS_FORM_SEND_TO && eventName === 'lead_form_submit') {
+          window.gtag('event', 'conversion', { send_to: window.VT_GADS_FORM_SEND_TO });
+        }
       } catch (e) {
         // silent
       }

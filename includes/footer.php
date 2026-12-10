@@ -199,7 +199,7 @@
   <?php require_once __DIR__ . '/components/modal-quote.php'; ?>
 
   <!-- Global Client Offer & Ad-Landing Enquiry Modal -->
-  <?php require_once __DIR__ . '/components/offer-popup.php'; ?>
+  <?php if ($showOfferPopup ?? true) require_once __DIR__ . '/components/offer-popup.php'; ?>
 
   <?php
   $waveFile = __DIR__ . '/../assets/js/advert-wave.js';

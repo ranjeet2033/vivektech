@@ -64,7 +64,11 @@ if (!defined('COMPANY_NAME')) {
     // GTM (GTM-W34FPB97) & UTM attribution work automatically across all pages.
     define('GTM_ID', 'GTM-W34FPB97');
     define('META_PIXEL_ID', '');
-    define('GOOGLE_ADS_ID', '');
+    define('GOOGLE_ADS_ID', 'AW-18609105888');
+    define('GOOGLE_ADS_FORM_LABEL', 'MXgICL3TrMgdEODXwalF');
+    define('GOOGLE_ADS_PHONE_LABEL', 'W-5WCK_5vckdEODXwalF');
+    define('GOOGLE_ADS_OFFER_WA_LABEL', 'TYQUCLL5vckdEODXwalF');
+    define('WEBSITE_OFFER_SERVICE', 'Business Website — ₹4,999 offer');
     define('GOOGLE_ADS_WA_LABEL', '');
 
     // Active Client Offer & Ad Landing Campaign Settings

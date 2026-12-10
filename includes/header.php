@@ -68,9 +68,20 @@ if (!isset($canonicalUrl)) {
     gtag('js', new Date());
 <?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== ''): ?>
     gtag('config', '<?php echo htmlspecialchars(GOOGLE_ADS_ID, ENT_QUOTES); ?>');
+<?php
+    $waLabel = (defined('GOOGLE_ADS_OFFER_WA_LABEL') && GOOGLE_ADS_OFFER_WA_LABEL !== '')
+        ? GOOGLE_ADS_OFFER_WA_LABEL
+        : (defined('GOOGLE_ADS_WA_LABEL') ? GOOGLE_ADS_WA_LABEL : '');
+    if ($waLabel !== ''):
+?>
+    window.VT_GADS_WA_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . $waLabel, ENT_QUOTES); ?>';
 <?php endif; ?>
-<?php if (defined('GOOGLE_ADS_ID') && GOOGLE_ADS_ID !== '' && defined('GOOGLE_ADS_WA_LABEL') && GOOGLE_ADS_WA_LABEL !== ''): ?>
-    window.VT_GADS_WA_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . GOOGLE_ADS_WA_LABEL, ENT_QUOTES); ?>';
+<?php if (defined('GOOGLE_ADS_PHONE_LABEL') && GOOGLE_ADS_PHONE_LABEL !== ''): ?>
+    window.VT_GADS_PHONE_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . GOOGLE_ADS_PHONE_LABEL, ENT_QUOTES); ?>';
+<?php endif; ?>
+<?php if (defined('GOOGLE_ADS_FORM_LABEL') && GOOGLE_ADS_FORM_LABEL !== ''): ?>
+    window.VT_GADS_FORM_SEND_TO = '<?php echo htmlspecialchars(GOOGLE_ADS_ID . '/' . GOOGLE_ADS_FORM_LABEL, ENT_QUOTES); ?>';
+<?php endif; ?>
 <?php endif; ?>
   </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=<?php echo urlencode($gtmId); ?>"></script>
