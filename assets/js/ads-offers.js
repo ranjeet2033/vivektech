@@ -89,7 +89,7 @@
 
   window.vtTrackEvent = trackEvent;
 
-  // 3. Global WhatsApp & Brochure Click Tracking
+  // 3. Global WhatsApp, Phone Call (tel:) & Brochure Click Tracking
   function initConversionListeners() {
     document.addEventListener('click', (e) => {
       const waLink = e.target.closest('a[href*="wa.me/"]');
@@ -98,6 +98,14 @@
         trackEvent('whatsapp_enquiry', {
           label: label,
           href: waLink.href,
+          page: window.location.pathname
+        });
+      }
+
+      const telLink = e.target.closest('a[href^="tel:"]');
+      if (telLink) {
+        trackEvent('phone_call_click', {
+          label: telLink.getAttribute('href'),
           page: window.location.pathname
         });
       }
@@ -114,78 +122,31 @@
     });
   }
 
-  // 4. Top Offer Announcement Ribbon
-  function initTopPromoBanner() {
-    const banner = document.getElementById('topOfferBanner');
-    const closeBtn = document.getElementById('dismissTopOfferBanner');
-    if (!banner) return;
-
-    try {
-      if (sessionStorage.getItem(BANNER_DISMISSED_KEY) === '1') {
-        banner.classList.add('hidden');
-      }
-    } catch (e) {
-      // silent
-    }
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        banner.classList.add('hidden');
-        try {
-          sessionStorage.setItem(BANNER_DISMISSED_KEY, '1');
-        } catch (e) {
-          // silent
-        }
-      });
-    }
-  }
-
-  // 5. Client Offer Modal & Direct WhatsApp Offer Claim
+  // 4. Client Offer Modal & Direct WhatsApp Offer Claim
   function initOfferModal() {
     const modal = document.getElementById('clientOfferModal');
     const dialog = document.getElementById('offerModalDialog');
     const backdrop = document.getElementById('offerModalBackdrop');
     const closeBtn = document.getElementById('closeOfferModalBtn');
-    const choiceBtns = document.querySelectorAll('.offer-choice-btn');
+    const serviceSelect = document.getElementById('offerServiceSelect');
+    const contactInput = document.getElementById('offerClientContact');
     const claimBtn = document.getElementById('offerClaimWhatsAppBtn');
-    const nameInput = document.getElementById('offerClientName');
-    const phoneInput = document.getElementById('offerClientPhone');
 
     if (!modal) return;
 
-    let selectedOffer = choiceBtns[0]?.getAttribute('data-offer-title') || 'High-Converting Business Website (Up to 25% OFF)';
-
-    function selectOfferBtn(targetBtn) {
-      choiceBtns.forEach((btn) => {
-        btn.className = 'offer-choice-btn text-left p-2.5 sm:p-3 rounded-xl border transition-all bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08] hover:border-white/25';
-        const chk = btn.querySelector('.offer-check');
-        if (chk) {
-          chk.className = 'offer-check w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] shrink-0 border border-white/20 text-transparent';
-        }
-      });
-      if (targetBtn) {
-        targetBtn.className = 'offer-choice-btn text-left p-2.5 sm:p-3 rounded-xl border transition-all bg-electric-500/20 border-electric-400 text-white shadow-md shadow-electric-500/20';
-        const chk = targetBtn.querySelector('.offer-check');
-        if (chk) {
-          chk.className = 'offer-check w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] shrink-0 bg-electric-400 text-navy-950 font-bold';
-        }
-        selectedOffer = targetBtn.getAttribute('data-offer-title') || selectedOffer;
-      }
+    function getSelectedOffer() {
+      return (serviceSelect && serviceSelect.value)
+        ? serviceSelect.value
+        : 'High-Converting Business Website (Up to 25% OFF)';
     }
 
-    choiceBtns.forEach((btn) => {
-      btn.addEventListener('click', () => selectOfferBtn(btn));
-    });
-
     function openOfferModal(preselectOfferText) {
-      if (preselectOfferText) {
-        const match = Array.from(choiceBtns).find((b) =>
-          (b.getAttribute('data-offer-title') || '').toLowerCase().includes(preselectOfferText.toLowerCase())
+      if (preselectOfferText && serviceSelect) {
+        const match = Array.from(serviceSelect.options).find((opt) =>
+          opt.value.toLowerCase().includes(preselectOfferText.toLowerCase())
         );
         if (match) {
-          selectOfferBtn(match);
-        } else {
-          selectedOffer = preselectOfferText;
+          serviceSelect.value = match.value;
         }
       }
 
@@ -199,7 +160,7 @@
       document.body.style.overflow = 'hidden';
 
       trackEvent('offer_popup_view', {
-        selected_offer: selectedOffer,
+        selected_offer: getSelectedOffer(),
         page: window.location.pathname
       });
     }
@@ -239,20 +200,19 @@
 
     if (claimBtn) {
       const submitOfferWhatsApp = () => {
-        const name = nameInput ? nameInput.value.trim() : '';
-        const phoneOrBiz = phoneInput ? phoneInput.value.trim() : '';
+        const selectedOffer = getSelectedOffer();
+        const contactInfo = contactInput ? contactInput.value.trim() : '';
         const attrTag = getAttributionTag();
 
         let msg = `Hi Vivek Tech, I want to claim Offer Code ${OFFER_CODE} for: ${selectedOffer}.`;
-        if (name) msg += ` Name: ${name}.`;
-        if (phoneOrBiz) msg += ` Contact/Business: ${phoneOrBiz}.`;
+        if (contactInfo) msg += ` Name/Contact: ${contactInfo}.`;
         msg += ' Please share details & pricing.';
         if (attrTag) msg += attrTag;
 
         trackEvent('offer_claim_whatsapp', {
           label: selectedOffer,
           offer_code: OFFER_CODE,
-          has_name: Boolean(name),
+          has_contact: Boolean(contactInfo),
           page: window.location.pathname
         });
 
@@ -262,32 +222,34 @@
       };
 
       claimBtn.addEventListener('click', submitOfferWhatsApp);
-      [nameInput, phoneInput].forEach((inp) => {
-        inp?.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            submitOfferWhatsApp();
-          }
-        });
+      contactInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitOfferWhatsApp();
+        }
       });
     }
 
-    // Auto-show offer modal once per session (faster if landing from an ad or ?offer=1)
+    // Auto-show offer modal once per session (Google Ads policy-safe timing: 7s delay unless ?offer=1)
     try {
       const params = new URLSearchParams(window.location.search);
       const forceOffer = params.get('offer') === '1';
-      const isAdTraffic = Boolean(getAdAttribution());
+      const serviceParam = params.get('service') || '';
       const alreadySeen = sessionStorage.getItem(OFFER_SEEN_KEY) === '1';
       const skipRoutes = ['partner-login.php', 'partner-dashboard.php', 'admin-partners.php', '404.php'];
       const isSkippedPage = skipRoutes.some((r) => window.location.pathname.includes(r));
 
+      if (serviceParam) {
+        trackEvent('ad_landing_intent', { service: serviceParam, page: window.location.pathname });
+      }
+
       if (!isSkippedPage && (forceOffer || !alreadySeen)) {
-        const delayMs = (forceOffer || isAdTraffic) ? 1200 : 3500;
+        const delayMs = forceOffer ? 900 : 7000;
         setTimeout(() => {
           // Only auto-open if no other modal is open
           const quoteModalOpen = document.getElementById('quoteModal')?.classList.contains('opacity-100');
           if (!quoteModalOpen && modal.classList.contains('opacity-0')) {
-            openOfferModal();
+            openOfferModal(serviceParam);
           }
         }, delayMs);
       }
@@ -299,7 +261,6 @@
   function bootAdsAndOffers() {
     captureAdAttribution();
     initConversionListeners();
-    initTopPromoBanner();
     initOfferModal();
   }
 

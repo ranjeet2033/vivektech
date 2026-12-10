@@ -9,7 +9,7 @@ require_once __DIR__ . '/includes/header.php';
   <!-- ==========================================
        SECTION 1: FULL-SCREEN INTERACTIVE 3D HERO (WITH ADVERT WAVE SHADER)
   =========================================== -->
-  <section id="hero" class="advert-wave-hero relative pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 lg:min-h-[calc(100vh-4.5rem)] lg:flex lg:items-center overflow-hidden bg-navy-950 bg-grid-dark">
+  <section id="hero" class="advert-wave-hero relative pt-20 pb-12 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20 lg:min-h-[calc(100vh-4.5rem)] lg:flex lg:items-center overflow-hidden bg-navy-950 bg-grid-dark">
     <!-- Ambient Lighting Glows Behind 3D Visual -->
     <div class="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-electric-500/18 rounded-full blur-[120px] pointer-events-none"></div>
     <div class="absolute top-1/2 right-10 sm:right-1/4 translate-x-1/4 -translate-y-1/2 w-[320px] sm:w-[480px] h-[320px] sm:h-[480px] bg-gradient-to-tr from-electric-600/20 via-cyan-500/15 to-yukt-orange/20 rounded-full blur-[130px] pointer-events-none"></div>
@@ -17,8 +17,8 @@ require_once __DIR__ . '/includes/header.php';
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full relative z-10 pt-2 pb-6 sm:py-6 lg:py-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 xl:gap-12 items-center">
         
-        <!-- Left Column: High-Impact Copy & Actions (7 Cols on large screens) -->
-        <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-left z-20 reveal-up">
+        <!-- Left Column: High-Impact Copy & Actions (7 Cols on large screens, instant LCP at 0ms) -->
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-left z-20">
           <!-- Compact Eyebrow Badge -->
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md max-w-full">
             <span class="relative flex h-2 w-2 shrink-0">
@@ -208,476 +208,262 @@ require_once __DIR__ . '/includes/header.php';
   </section>
 
   <!-- ==========================================
-       SECTION 2: SERVICES SECTION (LIGHT ARCHITECTURAL THEME)
+       SECTION 2: TRUST BAR & 8 CORE TECHNICAL DISCIPLINES
   =========================================== -->
-  <section id="services" class="relative pt-10 pb-20 sm:pt-14 sm:pb-24 lg:py-28 bg-slate-50 text-slate-900 bg-grid-light overflow-hidden">
+  <section id="services" class="relative pt-10 pb-20 sm:pt-14 sm:pb-24 lg:py-24 bg-slate-50 text-slate-900 bg-grid-light overflow-hidden">
     <!-- Subtle Top Ambient Glow -->
     <div class="absolute top-0 right-1/4 w-96 h-96 bg-electric-400/10 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-10 left-10 w-96 h-96 bg-yukt-orange/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+
+      <!-- Google Ads Conversion & Trust Proof Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-14">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-electric-50 text-electric-600 flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('globe', 'w-5 h-5'); ?>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">42+ Live Sites</div>
+            <div class="text-[11px] text-slate-500 truncate">Active Client Deployments</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('clock', 'w-5 h-5'); ?>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">24-Hr Scope</div>
+            <div class="text-[11px] text-slate-500 truncate">Transparent Milestone Plan</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-yukt-orange flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('shield-check', 'w-5 h-5'); ?>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">100% IP Rights</div>
+            <div class="text-[11px] text-slate-500 truncate">Full Source Code Ownership</div>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+            <?php echo getIconSvg('users', 'w-5 h-5'); ?>
+          </div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-base sm:text-lg text-slate-900 leading-tight">Senior Architects</div>
+            <div class="text-[11px] text-slate-500 truncate">Direct WhatsApp Access</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Section Header -->
-      <div class="max-w-3xl mx-auto text-center space-y-4 mb-14 lg:mb-16 reveal-up">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-600 font-mono text-xs uppercase tracking-widest">
-          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-12 lg:mb-14 reveal-up">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric-500/10 border border-electric-500/20 text-electric-600 font-mono text-xs uppercase tracking-widest font-semibold">
+          <?php echo getIconSvg('layers', 'w-3.5 h-3.5'); ?>
           <span>8 Core Technical Disciplines</span>
         </div>
         <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
           Solutions Engineered for <span class="text-gradient-brand">Exponential Growth</span>
         </h2>
         <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Every digital product we craft combines modern software architecture, intelligent automation, and high-converting visual design. Click any capability to explore its architecture and live deliverables.
+          Enterprise-grade websites, custom software, AI automation, and high-ROI Google &amp; Meta ad funnels built to convert visitors into real client enquiries.
         </p>
       </div>
 
-      <!-- 8 Interactive 3D-Tilt Service Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7" id="services-grid">
+      <?php
+      $coreDisciplines = [
+        [
+          'num' => '01',
+          'tag' => 'WEB ENGINEERING',
+          'title' => 'Website Development',
+          'desc' => 'High-converting corporate websites, landing pages, and fast web portals built for Core Web Vitals.',
+          'icon' => 'globe',
+          'url' => 'service-website-development.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in Website Development.',
+          'accentBar' => 'from-electric-500 to-blue-600',
+          'iconWrap' => 'bg-electric-50 text-electric-600 ring-electric-500/20',
+          'tagColor' => 'text-electric-600',
+          'bullets' => ['Mobile-First Responsive UI/UX', 'Sub-Second Load Speed & SEO', 'Direct WhatsApp & Ad Tracking'],
+          'stack' => ['React', 'Next.js', 'PHP', 'Laravel'],
+        ],
+        [
+          'num' => '02',
+          'tag' => 'CUSTOM SOFTWARE',
+          'title' => 'Software & Mobile Apps',
+          'desc' => 'Bespoke CRM, ERP, SaaS platforms, and iOS/Android mobile apps tailored to your operations.',
+          'icon' => 'code-2',
+          'url' => 'service-software-applications.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in Software & App Development.',
+          'accentBar' => 'from-indigo-500 to-electric-500',
+          'iconWrap' => 'bg-indigo-50 text-indigo-600 ring-indigo-500/20',
+          'tagColor' => 'text-indigo-600',
+          'bullets' => ['Role-Based Admin Dashboards', 'Cross-Platform Mobile Apps', 'Secure REST & Cloud APIs'],
+          'stack' => ['Node.js', 'Flutter', 'PostgreSQL'],
+        ],
+        [
+          'num' => '03',
+          'tag' => 'AI & AUTOMATION',
+          'title' => 'AI & WhatsApp Bots',
+          'desc' => '24/7 autonomous AI agents, WhatsApp Business automation, and intelligent lead qualification.',
+          'icon' => 'bot',
+          'url' => 'service-ai-automation.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in AI Automation solutions.',
+          'accentBar' => 'from-yukt-orange to-amber-500',
+          'iconWrap' => 'bg-amber-50 text-yukt-orange ring-yukt-orange/20',
+          'tagColor' => 'text-yukt-orangeDark',
+          'bullets' => ['24/7 WhatsApp Auto-Responder', 'Custom Knowledge Base RAG', 'Automated CRM Sheet Sync'],
+          'stack' => ['WhatsApp API', 'OpenAI', 'Webhooks'],
+        ],
+        [
+          'num' => '04',
+          'tag' => 'PAID GROWTH',
+          'title' => 'Digital Marketing & Ads',
+          'desc' => 'Google Ads, Meta Ads, technical SEO, and lead funnels engineered to drive daily WhatsApp enquiries.',
+          'icon' => 'trending-up',
+          'url' => 'service-digital-marketing.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in Digital Marketing & Google/Meta Ads.',
+          'accentBar' => 'from-emerald-500 to-teal-600',
+          'iconWrap' => 'bg-emerald-50 text-emerald-600 ring-emerald-500/20',
+          'tagColor' => 'text-emerald-700',
+          'bullets' => ['Google Search & Meta Campaigns', 'GTM & Conversion Attribution', 'High-ROI Landing Pages'],
+          'stack' => ['Google Ads', 'Meta CAPI', 'GA4'],
+        ],
+        [
+          'num' => '05',
+          'tag' => 'CREATIVE STUDIO',
+          'title' => 'AI Marketing Studio',
+          'desc' => 'Scroll-stopping ad creatives, product visuals, and promotional videos optimized for paid campaigns.',
+          'icon' => 'sparkles',
+          'url' => 'service-ai-marketing.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in AI Marketing & Creative Studio.',
+          'accentBar' => 'from-purple-500 to-fuchsia-600',
+          'iconWrap' => 'bg-purple-50 text-purple-600 ring-purple-500/20',
+          'tagColor' => 'text-purple-700',
+          'bullets' => ['High-CTR Ad Creatives & Reels', 'AI Product & Brand Visuals', 'Multi-Format Campaign Kits'],
+          'stack' => ['4K Video', 'Ad Creatives', 'AI Media'],
+        ],
+        [
+          'num' => '06',
+          'tag' => 'IT ADVISORY',
+          'title' => 'IT Consulting & Pods',
+          'desc' => 'Architecture audits, cloud scaling, DevOps pipelines, and dedicated senior engineering support.',
+          'icon' => 'graduation-cap',
+          'url' => 'service-it-consulting.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in IT Consulting & Training.',
+          'accentBar' => 'from-sky-500 to-blue-700',
+          'iconWrap' => 'bg-sky-50 text-sky-600 ring-sky-500/20',
+          'tagColor' => 'text-sky-700',
+          'bullets' => ['Cloud & Security Architecture', 'Speed & Core Web Vitals Audit', 'Team Training & SLA Support'],
+          'stack' => ['AWS', 'Docker', 'CI/CD'],
+        ],
+        [
+          'num' => '07',
+          'tag' => 'COMMERCE',
+          'title' => 'E-Commerce Solutions',
+          'desc' => 'High-conversion D2C & B2B stores with fast checkout, Razorpay/Stripe, and WhatsApp order flows.',
+          'icon' => 'shopping-bag',
+          'url' => 'service-ecommerce-solutions.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in E-Commerce Solutions.',
+          'accentBar' => 'from-teal-500 to-emerald-600',
+          'iconWrap' => 'bg-teal-50 text-teal-600 ring-teal-500/20',
+          'tagColor' => 'text-teal-700',
+          'bullets' => ['Frictionless Mobile Checkout', 'Payment & Shipping Integrations', 'WhatsApp Order & Cart Alerts'],
+          'stack' => ['Shopify', 'WooCommerce', 'Razorpay'],
+        ],
+        [
+          'num' => '08',
+          'tag' => 'BRAND SYSTEMS',
+          'title' => 'Branding & UI/UX',
+          'desc' => 'Executive visual identities, company brochures, pitch decks, and scalable UI design systems.',
+          'icon' => 'palette',
+          'url' => 'service-branding-creative.php',
+          'wa' => 'Hi VIVEK TECH, I\'m interested in Branding & Creative.',
+          'accentBar' => 'from-yukt-orange to-rose-500',
+          'iconWrap' => 'bg-rose-50 text-rose-600 ring-rose-500/20',
+          'tagColor' => 'text-rose-700',
+          'bullets' => ['Logo & Brand Identity Systems', 'Figma Web & App UI/UX', 'Company Brochures & Pitch Decks'],
+          'stack' => ['Figma', 'Brand Kit', 'Print PDF'],
+        ],
+      ];
+      ?>
 
-        <!-- Service 1: Website Development -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-electric-500/10 hover:border-electric-500/40 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-website-development.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-electric-500 to-blue-700 text-white flex items-center justify-center shadow-lg shadow-electric-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300" aria-label="Website Development Overview">
-                <i data-lucide="globe" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-              </a>
-              <span class="font-mono text-xs font-semibold text-slate-400 group-hover:text-electric-500 transition-colors">01 / WEB</span>
-            </div>
+      <!-- 8 Executive Service Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6" id="services-grid">
+        <?php foreach ($coreDisciplines as $item): ?>
+          <article class="group relative bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:shadow-slate-900/[0.08] hover:border-electric-500/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+            <!-- Top Accent Bar -->
+            <div class="h-1 w-full bg-gradient-to-r <?php echo $item['accentBar']; ?>"></div>
 
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-electric-600 transition-colors">
-                <a href="service-website-development.php" class="hover:underline">Website Development</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Modern, fast, responsive business websites, portals, and web applications.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-website-development.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-electric-500/40 transition-colors" title="View Website Development Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span class="flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> SSR / Edge Ready
-                </span>
-                <span class="text-electric-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 pt-0.5">
-                <div class="h-6 rounded bg-white/10 group-hover:bg-electric-500/30 transition-colors"></div>
-                <div class="h-6 rounded bg-white/5 group-hover:bg-yukt-orange/30 transition-colors"></div>
-                <div class="h-6 rounded bg-white/10 group-hover:bg-emerald-500/30 transition-colors"></div>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-website-development.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 hover:text-yukt-orange transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in Website Development.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Service 2: Software & App Development -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-electric-500/10 hover:border-electric-500/40 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-software-applications.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-electric-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" aria-label="Software & Apps Overview">
-                <i data-lucide="code-2" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-              </a>
-              <span class="font-mono text-xs font-semibold text-slate-400 group-hover:text-electric-500 transition-colors">02 / APPS</span>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-electric-600 transition-colors">
-                <a href="service-software-applications.php" class="hover:underline">Software &amp; Apps</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Custom software, mobile apps, dashboards, SaaS platforms, and enterprise ERPs.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-software-applications.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-electric-500/40 transition-colors" title="View Software & App Development Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Cross-Platform &bull; Cloud</span>
-                <span class="text-amber-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="flex items-center gap-2 pt-0.5">
-                <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
-                  <div class="h-full w-4/5 bg-gradient-to-r from-indigo-400 to-electric-400 group-hover:w-full transition-all duration-500"></div>
+            <div class="p-5 sm:p-6 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-4">
+                <!-- Icon + Discipline Tag -->
+                <div class="flex items-center justify-between gap-2">
+                  <a href="<?php echo $item['url']; ?>" class="w-11 h-11 rounded-xl <?php echo $item['iconWrap']; ?> ring-1 flex items-center justify-center group-hover:scale-105 transition-transform" aria-label="<?php echo htmlspecialchars($item['title']); ?>">
+                    <?php echo getIconSvg($item['icon'], 'w-5 h-5'); ?>
+                  </a>
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider <?php echo $item['tagColor']; ?> bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-full">
+                    <?php echo $item['num']; ?> &middot; <?php echo $item['tag']; ?>
+                  </span>
                 </div>
-                <span class="font-mono text-[10px] text-electric-400">API v2</span>
+
+                <!-- Title & Description -->
+                <div>
+                  <h3 class="font-display font-bold text-lg text-slate-900 group-hover:text-electric-600 transition-colors leading-snug">
+                    <a href="<?php echo $item['url']; ?>"><?php echo htmlspecialchars($item['title']); ?></a>
+                  </h3>
+                  <p class="text-slate-600 text-xs sm:text-[13px] leading-relaxed mt-1.5">
+                    <?php echo htmlspecialchars($item['desc']); ?>
+                  </p>
+                </div>
+
+                <!-- Concrete Deliverables -->
+                <ul class="space-y-1.5 pt-3 border-t border-slate-100 text-xs text-slate-700">
+                  <?php foreach ($item['bullets'] as $bullet): ?>
+                    <li class="flex items-center gap-2">
+                      <?php echo getIconSvg('check-circle-2', 'w-3.5 h-3.5 text-emerald-600 shrink-0'); ?>
+                      <span><?php echo htmlspecialchars($bullet); ?></span>
+                    </li>
+                  <?php endforeach; ?>
+                </ul>
               </div>
-            </a>
-          </div>
 
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-software-applications.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 hover:text-yukt-orange transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in Software & App Development.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
+              <!-- Tech Stack Pills -->
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                <?php foreach ($item['stack'] as $tech): ?>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[10px] font-medium">
+                    <?php echo htmlspecialchars($tech); ?>
+                  </span>
+                <?php endforeach; ?>
+              </div>
+            </div>
 
-        <!-- Service 3: AI Automation -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-yukt-orange/15 hover:border-yukt-orange/50 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-ai-automation.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-yukt-orange to-amber-500 text-white flex items-center justify-center shadow-lg shadow-yukt-orange/30 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300" aria-label="AI Automation Overview">
-                <i data-lucide="bot" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+            <!-- Card Footer Actions -->
+            <div class="px-5 sm:px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+              <a
+                href="<?php echo $item['url']; ?>"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 hover:text-electric-600 transition-colors group/link"
+              >
+                <span>View Details</span>
+                <?php echo getIconSvg('arrow-right', 'w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform'); ?>
               </a>
-              <span class="font-mono text-xs font-semibold text-yukt-orange">03 / AI SYSTEMS</span>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-yukt-orange transition-colors">
-                <a href="service-ai-automation.php" class="hover:underline">AI Automation</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Intelligent workflows, LLM agents, AI chatbots, and business automation.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-ai-automation.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-yukt-orange/40 transition-colors" title="View AI Automation Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span class="text-yukt-orangeLight">LLM Agents &amp; Webhooks</span>
-                <span class="text-emerald-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="flex items-center justify-between gap-1 pt-0.5">
-                <span class="px-2 py-0.5 rounded bg-white/10 font-mono text-[10px]">Trigger</span>
-                <i data-lucide="arrow-right" class="w-3 h-3 text-yukt-orange"></i>
-                <span class="px-2 py-0.5 rounded bg-yukt-orange/20 border border-yukt-orange/40 text-yukt-orangeLight font-mono text-[10px]">AI Agent</span>
-                <i data-lucide="arrow-right" class="w-3 h-3 text-yukt-orange"></i>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">Run</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-ai-automation.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-yukt-orange hover:text-amber-600 transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in AI Automation solutions.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Service 4: Digital Marketing -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-digital-marketing.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300" aria-label="Digital Marketing Overview">
-                <i data-lucide="trending-up" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+              <a
+                href="<?php echo getWhatsAppUrl($item['wa']); ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+                title="Enquire on WhatsApp"
+              >
+                <?php echo getIconSvg('whatsapp', 'w-3.5 h-3.5 text-white'); ?>
+                <span>WhatsApp</span>
               </a>
-              <span class="font-mono text-xs font-semibold text-slate-400 group-hover:text-emerald-600 transition-colors">04 / GROWTH</span>
             </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
-                <a href="service-digital-marketing.php" class="hover:underline">Digital Marketing</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                SEO, high-ROI paid performance ads, lead funnels, and conversion optimization.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-digital-marketing.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-emerald-500/40 transition-colors" title="View Digital Marketing Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Acquisition Funnels</span>
-                <span class="text-emerald-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="flex items-end gap-1.5 h-6 pt-0.5">
-                <div class="flex-1 bg-white/10 h-2.5 rounded-sm"></div>
-                <div class="flex-1 bg-white/20 h-3.5 rounded-sm"></div>
-                <div class="flex-1 bg-electric-500/50 h-5 rounded-sm"></div>
-                <div class="flex-1 bg-emerald-400 h-6 rounded-sm"></div>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-digital-marketing.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 hover:text-yukt-orange transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in Digital Marketing services.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Service 5: AI Marketing & Creative Studio -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-purple-500/10 hover:border-purple-500/40 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-ai-marketing.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-yukt-orange text-white flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" aria-label="AI Marketing Overview">
-                <i data-lucide="sparkles" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-              </a>
-              <span class="font-mono text-xs font-semibold text-slate-400 group-hover:text-purple-600 transition-colors">05 / STUDIO</span>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-purple-600 transition-colors">
-                <a href="service-ai-marketing.php" class="hover:underline">AI Marketing Studio</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                AI-assisted marketing, graphics, 4K video rendering, and multi-channel creative.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-ai-marketing.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-purple-500/40 transition-colors" title="View AI Marketing Studio Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Generative Media Engine</span>
-                <span class="text-fuchsia-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="h-6 rounded-lg bg-gradient-to-r from-purple-500/30 via-fuchsia-500/30 to-yukt-orange/30 border border-white/10 flex items-center px-2.5 justify-between">
-                <span class="font-mono text-[10px] text-white">Render Pipeline</span>
-                <i data-lucide="play" class="w-3 h-3 text-yukt-orange fill-yukt-orange"></i>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-ai-marketing.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 hover:text-yukt-orange transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in AI Marketing & Creative Studio.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Service 6: IT Consulting & Training -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-electric-500/10 hover:border-electric-500/40 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-it-consulting.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-navy-800 text-white flex items-center justify-center shadow-lg shadow-sky-500/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300" aria-label="IT Consulting Overview">
-                <i data-lucide="graduation-cap" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-              </a>
-              <span class="font-mono text-xs font-semibold text-slate-400 group-hover:text-sky-600 transition-colors">06 / ADVISORY</span>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-electric-600 transition-colors">
-                <a href="service-it-consulting.php" class="hover:underline">IT Consulting &amp; Training</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Technology consulting, cloud architecture audits, and specialized engineering training.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-it-consulting.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-electric-500/40 transition-colors" title="View IT Consulting Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Architecture &bull; Roadmaps</span>
-                <span class="text-sky-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] text-slate-300">
-                <span class="px-1.5 py-0.5 rounded bg-white/10">Audit</span>
-                <span>&rarr;</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300">Scale</span>
-                <span>&rarr;</span>
-                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Train</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-it-consulting.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 hover:text-yukt-orange transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in IT Consulting & Training.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Service 7: E-Commerce Solutions -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-emerald-500/10 hover:border-emerald-500/40 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-ecommerce-solutions.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300" aria-label="E-Commerce Solutions Overview">
-                <i data-lucide="shopping-bag" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-              </a>
-              <span class="font-mono text-xs font-semibold text-emerald-600">07 / COMMERCE</span>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">
-                <a href="service-ecommerce-solutions.php" class="hover:underline">E-Commerce Solutions</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                High-conversion online stores, frictionless checkouts, Shopify, WooCommerce &amp; headless.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-ecommerce-solutions.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-emerald-500/40 transition-colors" title="View E-Commerce Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Razorpay &bull; Stripe &bull; POS</span>
-                <span class="text-emerald-400 font-medium">Explore &rarr;</span>
-              </div>
-              <div class="flex items-center justify-between gap-1 pt-0.5 font-mono text-[10px]">
-                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Fast Store</span>
-                <i data-lucide="arrow-right" class="w-3 h-3 text-emerald-400"></i>
-                <span class="px-2 py-0.5 rounded bg-white/10 text-slate-200">Zero Drop-off</span>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-ecommerce-solutions.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-electric-600 hover:text-yukt-orange transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in E-Commerce Solutions.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- Service 8: Branding & Creative -->
-        <article class="tilt-card spotlight-card group bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-900/[0.04] hover:shadow-2xl hover:shadow-yukt-orange/15 hover:border-yukt-orange/50 transition-all flex flex-col justify-between">
-          <div class="tilt-card-inner space-y-5 relative z-10">
-            <div class="flex items-center justify-between">
-              <a href="service-branding-creative.php" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-yukt-orange to-rose-600 text-white flex items-center justify-center shadow-lg shadow-yukt-orange/30 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300" aria-label="Branding & Creative Overview">
-                <i data-lucide="palette" class="w-6 h-6 sm:w-7 sm:h-7"></i>
-              </a>
-              <span class="font-mono text-xs font-semibold text-yukt-orange">08 / IDENTITY</span>
-            </div>
-
-            <div>
-              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mb-2 group-hover:text-yukt-orange transition-colors">
-                <a href="service-branding-creative.php" class="hover:underline">Branding &amp; Creative</a>
-              </h3>
-              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                Brand strategy, logo design, scalable design systems, and digital brand collateral.
-              </p>
-            </div>
-
-            <!-- Interactive Mini Preview Graphic -->
-            <a href="service-branding-creative.php" class="block p-3 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2 overflow-hidden hover:border-yukt-orange/40 transition-colors" title="View Branding & Creative Details">
-              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
-                <span>Design System &bull; Assets</span>
-                <span class="text-yukt-orange font-medium">Explore &rarr;</span>
-              </div>
-              <div class="flex items-center gap-2 pt-1">
-                <div class="w-3.5 h-3.5 rounded-full bg-electric-500"></div>
-                <div class="w-3.5 h-3.5 rounded-full bg-yukt-orange"></div>
-                <div class="w-3.5 h-3.5 rounded-full bg-emerald-400"></div>
-                <div class="w-3.5 h-3.5 rounded-full bg-fuchsia-500"></div>
-                <div class="flex-1 h-1.5 rounded-full bg-white/10"></div>
-              </div>
-            </a>
-          </div>
-
-          <div class="pt-5 mt-5 border-t border-slate-100 relative z-10 flex items-center justify-between gap-2">
-            <a 
-              href="service-branding-creative.php"
-              class="inline-flex items-center gap-1.5 text-xs font-bold text-yukt-orange hover:text-amber-600 transition-colors group/link"
-            >
-              <span>Explore</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform"></i>
-            </a>
-            <a 
-              href="<?php echo getWhatsAppUrl('Hi VIVEK TECH, I\'m interested in Branding & Creative.'); ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors"
-              title="Inquire on WhatsApp"
-            >
-              <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span>WhatsApp</span>
-            </a>
-          </div>
-        </article>
-
+          </article>
+        <?php endforeach; ?>
       </div>
 
       <!-- Bottom Capabilities Strip -->
-      <div class="mt-12 p-6 sm:p-8 rounded-3xl bg-navy-950 text-white border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 reveal-up">
+      <div class="mt-10 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-navy-950 text-white border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 reveal-up">
         <div class="space-y-1 text-center md:text-left">
           <div class="text-xs font-mono uppercase tracking-wider text-electric-400">Full-Stack Digital Engineering</div>
           <h4 class="font-display font-bold text-lg sm:text-xl text-white">Need an integrated multi-discipline solution?</h4>
@@ -686,12 +472,12 @@ require_once __DIR__ . '/includes/header.php';
           </p>
         </div>
         <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto flex-shrink-0">
-          <a href="services.php" class="w-full sm:w-auto px-5 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm text-white bg-electric-500 hover:bg-electric-400 transition-all flex items-center justify-center gap-2 shadow-lg shadow-electric-500/25">
+          <a href="services.php" class="w-full sm:w-auto px-5 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm text-white bg-electric-600 hover:bg-electric-500 transition-all flex items-center justify-center gap-2 shadow-lg shadow-electric-500/25">
             <span>View All 8 Disciplines</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <?php echo getIconSvg('arrow-right', 'w-4 h-4'); ?>
           </a>
           <button type="button" class="open-quote-modal-btn w-full sm:w-auto px-5 py-3 rounded-xl font-display font-semibold text-xs sm:text-sm text-slate-200 bg-white/10 hover:bg-white/15 border border-white/15 transition-all flex items-center justify-center gap-2">
-            <i data-lucide="calculator" class="w-4 h-4 text-yukt-orange"></i>
+            <?php echo getIconSvg('calculator', 'w-4 h-4 text-yukt-orange'); ?>
             <span>Instant Project Estimator</span>
           </button>
         </div>
@@ -2158,10 +1944,24 @@ require_once __DIR__ . '/includes/header.php';
         speedMultiplier = 0.15;
       }
 
-      // Animation Loop
+      // Animation Loop (pauses when hero is scrolled out of view)
+      let heroVisible = true;
+      let heroRafId = null;
       let clock = new THREE.Clock();
+
+      if ('IntersectionObserver' in window) {
+        const heroObs = new IntersectionObserver((entries) => {
+          heroVisible = entries[0].isIntersecting;
+          if (heroVisible && !heroRafId) {
+            animateHero();
+          }
+        }, { threshold: 0.02 });
+        heroObs.observe(container);
+      }
+
       function animateHero() {
-        requestAnimationFrame(animateHero);
+        heroRafId = null;
+        if (!heroVisible) return;
         const elapsed = clock.getElapsedTime();
 
         // Smooth scale interpolation
@@ -2193,6 +1993,7 @@ require_once __DIR__ . '/includes/header.php';
         particles.rotation.y = elapsed * 0.03;
 
         renderer.render(scene, camera);
+        heroRafId = requestAnimationFrame(animateHero);
       }
 
       animateHero();
@@ -2311,13 +2112,28 @@ require_once __DIR__ . '/includes/header.php';
         renderer.setSize(nw, nh);
       });
 
+      let procVisible = true;
+      let procRafId = null;
+
+      if ('IntersectionObserver' in window) {
+        const procObs = new IntersectionObserver((entries) => {
+          procVisible = entries[0].isIntersecting;
+          if (procVisible && !procRafId) {
+            animateProcess();
+          }
+        }, { threshold: 0.02 });
+        procObs.observe(wrapper);
+      }
+
       function animateProcess() {
-        requestAnimationFrame(animateProcess);
+        procRafId = null;
+        if (!procVisible) return;
         stageMesh.rotation.y += 0.008;
         stageMesh.rotation.x += 0.005;
         outerWire.rotation.y -= 0.005;
         stageMesh.scale.lerp(new THREE.Vector3(1, 1, 1), 0.08);
         renderer.render(scene, camera);
+        procRafId = requestAnimationFrame(animateProcess);
       }
       animateProcess();
     }
@@ -2520,12 +2336,50 @@ require_once __DIR__ . '/includes/header.php';
     }
 
     /* -----------------------------------------------------------
-       6. START 3D SCENES ON LOAD
+       6. LAZY-LOAD THREE.JS AFTER FIRST PAINT FOR FAST PAGE LOAD
     ----------------------------------------------------------- */
-    window.addEventListener('load', function () {
-      initHero3DScene();
-      initProcess3DScene();
-    });
+    function bootLazy3D() {
+      const start3D = () => {
+        initHero3DScene();
+        const processSection = document.getElementById('process');
+        if (processSection && 'IntersectionObserver' in window) {
+          let processMounted = false;
+          const pObs = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !processMounted) {
+              processMounted = true;
+              pObs.disconnect();
+              initProcess3DScene();
+            }
+          }, { rootMargin: '250px 0px' });
+          pObs.observe(processSection);
+        } else {
+          initProcess3DScene();
+        }
+      };
+
+      if (typeof THREE !== 'undefined') {
+        start3D();
+        return;
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      script.async = true;
+      script.onload = start3D;
+      script.onerror = function () {
+        const fb = document.getElementById('webgl-fallback');
+        if (fb) fb.classList.remove('hidden');
+      };
+      document.body.appendChild(script);
+    }
+
+    if ('requestIdleCallback' in window) {
+      window.addEventListener('DOMContentLoaded', () => {
+        requestIdleCallback(bootLazy3D, { timeout: 350 });
+      });
+    } else {
+      window.addEventListener('load', () => setTimeout(bootLazy3D, 100));
+    }
   </script>
 
 <?php

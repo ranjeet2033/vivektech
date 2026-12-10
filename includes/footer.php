@@ -209,14 +209,14 @@
   $adsFile = __DIR__ . '/../assets/js/ads-offers.js';
   $adsVersion = defined('APP_VERSION') ? APP_VERSION . '.' . (file_exists($adsFile) ? filemtime($adsFile) : time()) : time();
   ?>
-  <!-- Interactive 3D WebGL Wave Engine (AdvertResources Shader with Cache Busting) -->
-  <script src="assets/js/advert-wave.js?v=<?php echo $waveVersion; ?>"></script>
+  <!-- Interactive 3D WebGL Wave Engine (Deferred for Fast First Paint) -->
+  <script defer src="assets/js/advert-wave.js?v=<?php echo $waveVersion; ?>"></script>
 
-  <!-- App Core JavaScript (with Dynamic Cache Busting) -->
-  <script src="assets/js/app.js?v=<?php echo $appVersion; ?>"></script>
+  <!-- App Core JavaScript (Deferred) -->
+  <script defer src="assets/js/app.js?v=<?php echo $appVersion; ?>"></script>
 
-  <!-- Ad Attribution, Conversion Tracking & Client Offer Popup -->
-  <script src="assets/js/ads-offers.js?v=<?php echo $adsVersion; ?>"></script>
+  <!-- Ad Attribution, Conversion Tracking & Client Offer Popup (Deferred) -->
+  <script defer src="assets/js/ads-offers.js?v=<?php echo $adsVersion; ?>"></script>
 
   <!-- Global Widget Handlers & Lucide Icon Renderer -->
   <script>
@@ -254,8 +254,17 @@
       window.renderBrandIcons = renderBrandIcons;
       renderBrandIcons();
 
-      if (window.lucide) {
-        lucide.createIcons();
+      function initLucideIcons() {
+        renderBrandIcons();
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLucideIcons);
+      } else {
+        initLucideIcons();
       }
     })();
 

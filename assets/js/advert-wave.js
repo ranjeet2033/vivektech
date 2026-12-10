@@ -93,12 +93,13 @@
       this.mouse = [0, 0];
       this.time = { start: performance.now(), old: performance.now() };
       this.isVisible = true;
+      this.rafId = null;
 
       this.init();
       this.bindEvents();
       this.resize();
       this.render = this.render.bind(this);
-      requestAnimationFrame(this.render);
+      this.startLoop();
     }
 
     init() {
@@ -152,8 +153,8 @@
       const positions = [];
       const colors = [];
 
-      const cols = Math.min(60, Math.floor(width / 16));
-      const rows = 40;
+      const cols = width < 768 ? 30 : Math.min(48, Math.floor(width / 22));
+      const rows = width < 768 ? 22 : 32;
       const xSpan = 260;
       const zSpan = 280;
 
@@ -218,7 +219,7 @@
     resize() {
       const width = this.container.offsetWidth || window.innerWidth;
       const height = this.container.offsetHeight || 420;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       this.canvas.width = width * dpr;
       this.canvas.height = height * dpr;
@@ -245,43 +246,61 @@
         this.mouse = [nx, ny];
       }, { passive: true });
 
-      // Pause when not visible on screen
+      // Pause animation loop completely when off-screen to save CPU/GPU
       if ('IntersectionObserver' in window) {
         const obs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             this.isVisible = entry.isIntersecting;
+            if (this.isVisible) {
+              this.startLoop();
+            }
           });
-        }, { threshold: 0.05 });
+        }, { threshold: 0.02 });
         obs.observe(this.container);
       }
     }
 
-    render() {
-      if (this.isVisible && this.gl && this.count > 0) {
-        const now = performance.now();
-        const elapsed = (now - this.time.start) / 1000;
-
-        this.gl.clearColor(0, 0, 0, 0);
-        this.gl.clear(this.gl.COLOR_BUFFER_BIT);
-
-        this.gl.uniform1f(this.locations.time, elapsed);
-        this.gl.uniform2f(this.locations.mousemove, this.mouse[0], this.mouse[1]);
-
-        this.gl.drawArrays(this.gl.POINTS, 0, this.count);
+    startLoop() {
+      if (!this.rafId && this.isVisible) {
+        this.rafId = requestAnimationFrame(this.render);
       }
-      requestAnimationFrame(this.render);
+    }
+
+    render() {
+      this.rafId = null;
+      if (!this.isVisible || !this.gl || this.count <= 0) return;
+
+      const now = performance.now();
+      const elapsed = (now - this.time.start) / 1000;
+
+      this.gl.clearColor(0, 0, 0, 0);
+      this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+
+      this.gl.uniform1f(this.locations.time, elapsed);
+      this.gl.uniform2f(this.locations.mousemove, this.mouse[0], this.mouse[1]);
+
+      this.gl.drawArrays(this.gl.POINTS, 0, this.count);
+      this.rafId = requestAnimationFrame(this.render);
     }
   }
 
-  // Auto-mount on all hero sections with .advert-wave-hero
+  // Defer WebGL initialization until after first paint for faster LCP
   function initWaveBanners() {
-    const waveContainers = document.querySelectorAll('.advert-wave-hero');
-    waveContainers.forEach(container => {
-      if (!container.dataset.waveInitialized) {
-        container.dataset.waveInitialized = 'true';
-        new WaveShaderCanvas(container);
-      }
-    });
+    const mount = () => {
+      const waveContainers = document.querySelectorAll('.advert-wave-hero');
+      waveContainers.forEach(container => {
+        if (!container.dataset.waveInitialized) {
+          container.dataset.waveInitialized = 'true';
+          new WaveShaderCanvas(container);
+        }
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(mount, { timeout: 300 });
+    } else {
+      setTimeout(mount, 120);
+    }
   }
 
   if (document.readyState === 'loading') {

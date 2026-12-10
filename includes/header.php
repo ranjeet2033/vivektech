@@ -1,9 +1,7 @@
 <?php
-// Prevent aggressive browser/proxy caching for dynamic HTML/PHP pages
+// Allow bfcache while ensuring fresh HTML revalidation
 if (!headers_sent()) {
-    header("Cache-Control: no-cache, no-store, must-revalidate, max-age=0, post-check=0, pre-check=0");
-    header("Pragma: no-cache");
-    header("Expires: Wed, 11 Jan 1984 05:00:00 GMT");
+    header("Cache-Control: no-cache, must-revalidate, max-age=0");
 }
 
 require_once __DIR__ . '/config.php';
@@ -82,10 +80,8 @@ if (!isset($canonicalUrl)) {
   <script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo urlencode(GOOGLE_ADS_ID); ?>"></script>
 <?php endif; ?>
   
-  <!-- Cache Control Directives (Ensures Browsers Always Pull Fresh Updates) -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+  <!-- Revalidation Hint -->
+  <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 
   <title><?php echo htmlspecialchars($pageTitle); ?></title>
   <meta name="description" content="<?php echo htmlspecialchars($pageDesc); ?>">
@@ -112,10 +108,15 @@ if (!isset($canonicalUrl)) {
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
-  <!-- Typography Preconnect & Google Fonts (Inter + Plus Jakarta Sans + JetBrains Mono + Noto Sans Devanagari) -->
+  <!-- Typography Preconnect & Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="dns-prefetch" href="https://unpkg.com">
+<?php if ($activePage === 'partner'): ?>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<?php else: ?>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<?php endif; ?>
 
   <!-- Compiled Stylesheet (Tailwind CSS + Futuristic 3D Design Tokens) -->
   <link rel="stylesheet" href="assets/css/main.css?v=<?php echo $cssVersion; ?>">
@@ -126,11 +127,8 @@ if (!isset($canonicalUrl)) {
     </style>
   </noscript>
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Lucide Icons (Deferred so it never blocks first paint) -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
 
 <?php
 // Build Dynamic Schema.org Graph
@@ -315,52 +313,14 @@ if (!empty($faqs) && is_array($faqs)) {
   <!-- ==========================================
        HEADER / GLASSMORPHISM NAVIGATION BAR
   =========================================== -->
-  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-1.5 sm:py-2.5 px-2.5 sm:px-5 lg:px-8">
-    <div class="max-w-7xl mx-auto relative space-y-1.5">
-<?php if (defined('OFFER_ENABLED') && OFFER_ENABLED): ?>
-      <!-- Top Client Offer & Brochure Announcement Ribbon -->
-      <div id="topOfferBanner" class="rounded-xl bg-gradient-to-r from-navy-900 via-electric-900/90 to-navy-900 border border-yukt-orange/35 px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-white shadow-lg">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="px-2 py-0.5 rounded-md bg-yukt-orange text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
-            <?php echo htmlspecialchars(OFFER_CODE); ?> &bull; 25% OFF
-          </span>
-          <span class="truncate text-slate-100 font-medium">
-            <strong class="text-amber-300">Client Offer:</strong> Website, Software &amp; Ads Funnel + Free Consultation!
-          </span>
-        </div>
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button
-            type="button"
-            class="open-offer-modal-btn px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[10px] sm:text-[11px] transition-colors whitespace-nowrap"
-          >
-            Claim Offer
-          </button>
-          <a
-            href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>"
-            download="VIVEK_TECH_Company_Brochure.pdf"
-            data-track-brochure="top_bar_pdf"
-            class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 font-medium text-[11px] border border-white/15 transition-colors whitespace-nowrap"
-          >
-            <i data-lucide="file-down" class="w-3 h-3 text-electric-400"></i>
-            <span>Brochure PDF</span>
-          </a>
-          <button
-            type="button"
-            id="dismissTopOfferBanner"
-            class="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Dismiss Offer Banner"
-          >
-            <i data-lucide="x" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      </div>
-<?php endif; ?>
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-2 sm:py-3 px-2.5 sm:px-5 lg:px-8">
+    <div class="max-w-7xl mx-auto relative">
       <nav class="navbar-container rounded-2xl px-2.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 flex items-center justify-between shadow-2xl shadow-black/50 border border-white/15 flex-nowrap">
         
         <!-- Brand Logo Badge -->
         <a href="index.php" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none flex-shrink-0" aria-label="Vivek Tech Home">
           <div class="h-10 sm:h-12 px-2.5 sm:px-3 py-1 rounded-xl bg-white shadow-md shadow-black/40 flex items-center justify-center group-hover:scale-105 transition-transform border border-white/40 flex-shrink-0">
-            <img src="assets/images/vivektech-logo.jpg?v=2" alt="Vivek Tech Official Logo" width="180" height="48" class="h-8 sm:h-10 w-auto object-contain flex-shrink-0">
+            <img src="assets/images/vivektech-logo.jpg?v=2" alt="Vivek Tech Official Logo" width="180" height="48" fetchpriority="high" decoding="async" class="h-8 sm:h-10 w-auto object-contain flex-shrink-0">
           </div>
           <div class="flex flex-col leading-none">
             <div class="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
@@ -454,15 +414,6 @@ if (!empty($faqs) && is_array($faqs)) {
             class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs 2xl:text-sm font-medium transition-all whitespace-nowrap flex-shrink-0 <?php echo ($activePage === 'about') ? 'text-white bg-white/10' : 'text-slate-300 hover:text-white hover:bg-white/[0.06]'; ?>"
           >
             About
-          </a>
-
-          <!-- Client Offers -->
-          <a 
-            href="<?php echo ($activePage === 'home') ? '#offers' : 'index.php#offers'; ?>" 
-            class="px-2 2xl:px-2.5 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold text-amber-300 hover:text-white hover:bg-yukt-orange/20 transition-all whitespace-nowrap flex-shrink-0 flex items-center gap-1"
-          >
-            <span class="w-1.5 h-1.5 rounded-full bg-yukt-orange animate-ping"></span>
-            <span>Offers</span>
           </a>
 
           <!-- Company Brochure -->
@@ -653,16 +604,6 @@ if (!empty($faqs) && is_array($faqs)) {
             <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
           </a>
 
-          <!-- Special Offers -->
-          <a href="<?php echo ($activePage === 'home') ? '#offers' : 'index.php#offers'; ?>" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-yukt-orange/10 border border-yukt-orange/25 flex items-center justify-between transition-colors">
-            <span class="flex items-center gap-2.5">
-              <i data-lucide="sparkles" class="w-4 h-4 text-yukt-orange"></i>
-              <span>Client Offers</span>
-              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-yukt-orange text-white">25% OFF</span>
-            </span>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
-          </a>
-
           <!-- Company Brochure (PDF) -->
           <a href="<?php echo htmlspecialchars(BROCHURE_PDF_URL); ?>" download="VIVEK_TECH_Company_Brochure.pdf" data-track-brochure="mobile_nav_pdf" class="mobile-nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center justify-between transition-colors">
             <span class="flex items-center gap-2.5">
@@ -713,4 +654,4 @@ if (!empty($faqs) && is_array($faqs)) {
   </header>
 
   <!-- Main Content Anchor -->
-  <main id="mainContent" class="flex-grow <?php echo ($activePage === 'home') ? '' : 'pt-28 lg:pt-32'; ?>">
+  <main id="mainContent" class="flex-grow <?php echo ($activePage === 'home') ? '' : 'pt-24 lg:pt-28'; ?>">
