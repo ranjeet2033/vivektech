@@ -5,25 +5,17 @@
 
     function recordConversion(sendTo, parameters = {}) {
         if (sendTo && typeof window.gtag === 'function') {
-            window.gtag('event', 'conversion', { send_to: sendTo, ...parameters });
+            window.gtag('event', 'conversion', {
+                send_to: sendTo,
+                transport_type: 'beacon',
+                ...parameters,
+            });
         }
     }
 
     function openTrackedDestination(destination, sendTo) {
-        if (!sendTo || typeof window.gtag !== 'function') {
-            window.location.assign(destination);
-            return;
-        }
-
-        let opened = false;
-        const open = () => {
-            if (opened) return;
-            opened = true;
-            window.location.assign(destination);
-        };
-
-        window.setTimeout(open, 350);
-        recordConversion(sendTo, { event_callback: open, event_timeout: 350 });
+        recordConversion(sendTo);
+        window.location.assign(destination);
     }
 
     if (form) {
@@ -78,6 +70,9 @@
             }
 
             button.disabled = true;
+            window.setTimeout(() => {
+                button.disabled = false;
+            }, 3000);
             openTrackedDestination(whatsapp.href, form.dataset.conversion);
         });
 
