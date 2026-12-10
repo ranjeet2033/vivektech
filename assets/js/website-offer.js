@@ -28,33 +28,55 @@
 
     if (form) {
         const button = form.querySelector('button[type="submit"]');
+        const feedback = form.querySelector('.website-offer__feedback');
 
         form.addEventListener('submit', (event) => {
             event.preventDefault();
             if (button.disabled) return;
 
             const fields = new FormData(form);
-            const name = fields.get('full_name').trim();
-            const details = fields.get('message').trim();
-            if (!name || !details) {
-                const field = form.elements.namedItem(name ? 'message' : 'full_name');
-                field.value = '';
-                field.reportValidity();
+            const name = (fields.get('full_name') || '').trim();
+            const email = (fields.get('email') || '').trim();
+            const phone = (fields.get('phone') || '').trim();
+            const details = (fields.get('message') || '').trim();
+
+            if (!name || !email || !details) {
+                const missingName = !name ? 'full_name' : (!email ? 'email' : 'message');
+                const field = form.elements.namedItem(missingName);
+                if (field) {
+                    if (!field.value.trim()) field.value = '';
+                    field.reportValidity();
+                }
                 return;
             }
 
-            const email = fields.get('email').trim();
-            const phone = fields.get('phone').trim();
             const message = [
                 'Hi Vivek Tech, I would like a quote for the business website offer starting at ₹4,999.',
                 'Name: ' + name,
-                email && 'Email: ' + email,
-                phone && 'Phone: ' + phone,
+                'Email: ' + email,
+                phone && 'Phone / WhatsApp: ' + phone,
                 'Website requirements: ' + details,
             ].filter(Boolean).join('\n');
 
-            const whatsapp = new URL(form.dataset.whatsappUrl);
+            const baseWhatsApp = form.dataset.whatsappUrl || 'https://wa.me/919334968355';
+            const whatsapp = new URL(baseWhatsApp);
             whatsapp.searchParams.set('text', message);
+
+            // Also persist the enquiry to api/contact-submit.php in background without blocking WhatsApp redirect
+            try {
+                if (form.action && typeof navigator.sendBeacon === 'function') {
+                    navigator.sendBeacon(form.action, fields);
+                } else if (form.action && typeof fetch === 'function') {
+                    fetch(form.action, { method: 'POST', body: fields, keepalive: true }).catch(() => {});
+                }
+            } catch (_) {}
+
+            if (feedback) {
+                feedback.textContent = 'Opening WhatsApp with your quote details...';
+                feedback.className = 'website-offer__feedback text-xs font-semibold text-emerald-700 text-center pt-1';
+                feedback.hidden = false;
+            }
+
             button.disabled = true;
             openTrackedDestination(whatsapp.href, form.dataset.conversion);
         });
@@ -62,6 +84,7 @@
         button.disabled = false;
         window.addEventListener('pageshow', () => {
             button.disabled = false;
+            if (feedback) feedback.hidden = true;
         });
     }
 
