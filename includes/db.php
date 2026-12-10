@@ -3,28 +3,53 @@
 // Database Connection & Schema Initialization (PDO MySQL)
 // ==========================================================================
 
-$db_host = '127.0.0.1';
-$db_user = 'root';
-$db_pass = '';
-$db_name = 'yukt_db';
-$db_charset = 'utf8mb4';
-
 $pdo = null;
 
 try {
-    $dsn = "mysql:host=$db_host;charset=$db_charset";
+    // Hostinger can keep this file next to public_html, outside the web root.
+    // It returns an array with host, name, user, and password keys.
+    $configuredPath = getenv('VIVEKTECH_DB_CONFIG');
+    $configPath = $configuredPath ?: dirname(__DIR__, 2) . '/vivektech-db.local.php';
+    $bootstrapDatabase = false;
+
+    if (is_file($configPath)) {
+        $db = require $configPath;
+    } elseif (!$configuredPath && (
+        PHP_SAPI === 'cli' ||
+        (
+            preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(?::[0-9]+)?$/iD', $_SERVER['HTTP_HOST'] ?? '') &&
+            in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+        )
+    )) {
+        $db = ['host' => '127.0.0.1', 'name' => 'yukt_db', 'user' => 'root', 'password' => ''];
+        $bootstrapDatabase = true;
+    } else {
+        throw new RuntimeException('Private database configuration is missing.');
+    }
+
+    if (!is_array($db)) {
+        throw new RuntimeException('Private database configuration must return an array.');
+    }
+
+    foreach (['host', 'name', 'user', 'password'] as $key) {
+        if (!isset($db[$key]) || !is_string($db[$key]) || ($key !== 'password' && $db[$key] === '')) {
+            throw new RuntimeException('Private database configuration is missing ' . $key . '.');
+        }
+    }
+
+    $dsn = "mysql:host={$db['host']};charset=utf8mb4";
     $opt = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::ATTR_EMULATE_PREPARES   => false,
     ];
-    
-    // Connect to MySQL server
-    $tempPdo = new PDO($dsn, $db_user, $db_pass, $opt);
-    $tempPdo->exec("CREATE DATABASE IF NOT EXISTS `$db_name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-    
-    // Connect to specific database
-    $pdo = new PDO("mysql:host=$db_host;dbname=$db_name;charset=$db_charset", $db_user, $db_pass, $opt);
+
+    if ($bootstrapDatabase) {
+        $localPdo = new PDO($dsn, $db['user'], $db['password'], $opt);
+        $localPdo->exec("CREATE DATABASE IF NOT EXISTS {$db['name']} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+    }
+
+    $pdo = new PDO($dsn . ";dbname={$db['name']}", $db['user'], $db['password'], $opt);
 
     // Initialize Schema Tables if not exist
     $pdo->exec("
@@ -182,7 +207,7 @@ try {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     ");
 
-} catch (PDOException $e) {
+} catch (PDOException | RuntimeException $e) {
     // Fail gracefully without exposing database credentials
     error_log("Database connection error: " . $e->getMessage());
     $pdo = null;
