@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/header.php';
 
 $scriptVersion = filemtime(__DIR__ . '/assets/js/website-offer.js');
 $offerMessage = 'Hi Vivek Tech, I am interested in the business website offer starting at ₹4,999. Please share the package details.';
-$formConversion = GOOGLE_ADS_ID . '/' . GOOGLE_ADS_FORM_LABEL;
+
 $phoneConversion = GOOGLE_ADS_PHONE_LABEL ? GOOGLE_ADS_ID . '/' . GOOGLE_ADS_PHONE_LABEL : '';
 $whatsAppConversion = GOOGLE_ADS_OFFER_WA_LABEL ? GOOGLE_ADS_ID . '/' . GOOGLE_ADS_OFFER_WA_LABEL : '';
 ?>
@@ -132,18 +132,12 @@ $whatsAppConversion = GOOGLE_ADS_OFFER_WA_LABEL ? GOOGLE_ADS_ID . '/' . GOOGLE_A
             </div>
 
             <form
-              action="api/contact-submit.php"
               method="post"
               id="website-offer-form"
               data-whatsapp-url="<?php echo htmlspecialchars(WHATSAPP_BASE_URL, ENT_QUOTES); ?>"
-              data-conversion="<?php echo htmlspecialchars($formConversion, ENT_QUOTES); ?>"
+              data-conversion="<?php echo htmlspecialchars($whatsAppConversion, ENT_QUOTES); ?>"
               class="space-y-2.5"
             >
-              <input type="hidden" name="service_needed" value="<?php echo htmlspecialchars(WEBSITE_OFFER_SERVICE, ENT_QUOTES); ?>">
-              <div hidden aria-hidden="true">
-                <label for="offer-website">Website</label>
-                <input id="offer-website" name="website_honey" tabindex="-1" autocomplete="off">
-              </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
@@ -166,16 +160,17 @@ $whatsAppConversion = GOOGLE_ADS_OFFER_WA_LABEL ? GOOGLE_ADS_ID . '/' . GOOGLE_A
                 <textarea id="offerMessage" name="message" rows="2" maxlength="2500" required placeholder="e.g. 5-page business website with WhatsApp enquiry button..." class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-electric-600 focus:bg-white transition-all resize-y"></textarea>
               </div>
 
-              <button type="submit" class="w-full py-3 px-4 rounded-xl font-display font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-electric-600 to-blue-700 hover:from-electric-500 hover:to-blue-600 shadow-lg shadow-electric-600/25 flex items-center justify-center gap-2 transition-all">
-                <span>Send Free Quote Enquiry</span>
+              <button type="submit" disabled class="w-full py-3 px-4 rounded-xl font-display font-bold text-xs sm:text-sm text-white bg-gradient-to-r from-electric-600 to-blue-700 hover:from-electric-500 hover:to-blue-600 shadow-lg shadow-electric-600/25 flex items-center justify-center gap-2 transition-all">
+                <span>Continue on WhatsApp</span>
                 <?php echo getIconSvg('arrow-right', 'w-4 h-4'); ?>
               </button>
 
               <p class="text-[10px] text-slate-500 text-center">
-                Fixed scope &amp; price shared before work starts. <a href="privacy-policy.php" class="text-electric-600 hover:underline font-medium">Privacy policy</a>
+                Tap Send in WhatsApp to share your details with Vivek Tech. <a href="privacy-policy.php" class="text-electric-600 hover:underline font-medium">Privacy policy</a>
               </p>
 
               <p class="website-offer__feedback hidden" role="status" aria-live="polite" hidden></p>
+              <noscript><p class="text-xs text-slate-600 text-center">Use the WhatsApp link below to share your details.</p></noscript>
             </form>
 
             <!-- Quick Direct Talk Strip Inside Card -->

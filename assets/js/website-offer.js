@@ -14,8 +14,19 @@
     }
 
     function openTrackedDestination(destination, sendTo) {
-        recordConversion(sendTo);
-        window.location.assign(destination);
+        if (!sendTo || typeof window.gtag !== 'function') {
+            window.location.assign(destination);
+            return;
+        }
+
+        let opened = false;
+        const open = () => {
+            if (opened) return;
+            opened = true;
+            window.location.assign(destination);
+        };
+        window.setTimeout(open, 350);
+        recordConversion(sendTo, { event_callback: open, event_timeout: 350 });
     }
 
     if (form) {
@@ -54,14 +65,6 @@
             const whatsapp = new URL(baseWhatsApp);
             whatsapp.searchParams.set('text', message);
 
-            // Also persist the enquiry to api/contact-submit.php in background without blocking WhatsApp redirect
-            try {
-                if (form.action && typeof navigator.sendBeacon === 'function') {
-                    navigator.sendBeacon(form.action, fields);
-                } else if (form.action && typeof fetch === 'function') {
-                    fetch(form.action, { method: 'POST', body: fields, keepalive: true }).catch(() => {});
-                }
-            } catch (_) {}
 
             if (feedback) {
                 feedback.textContent = 'Opening WhatsApp with your quote details...';
